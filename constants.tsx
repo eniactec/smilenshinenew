@@ -2,11 +2,11 @@ import { Stethoscope, Smile, ShieldCheck, Award, Zap, Users, Activity, Sparkles,
 import { ServiceItem, DoctorProfile, NavItem, Testimonial, FAQItem } from './types';
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Our Team', href: '#team' },
-  { label: 'Treatments', href: '#services' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/#home' },
+  { label: 'About Us', href: '/#about' },
+  { label: 'Our Team', href: '/#team' },
+  { label: 'Treatments', href: '/#services' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export const SERVICES: ServiceItem[] = [
@@ -225,4 +225,13 @@ export const FAQS: FAQItem[] = [
     question: "Do you treat children?",
     answer: "Yes, we have specialized Pedodontists (child dental specialists) who are trained to manage children with extra care and patience, making their dental visit comfortable and fear-free."
   }
+];
+
+// Mock Data for Dashboard
+export const MOCK_APPOINTMENTS = [
+    { id: 101, patient: "Amit Verma", doctor: "Dr. Rajat Sethi", treatment: "Dental Implant", date: "2023-11-20", time: "10:30 AM", status: "Confirmed" },
+    { id: 102, patient: "Sarah Lee", doctor: "Dr. Varun Grover", treatment: "Orthodontics", date: "2023-11-20", time: "11:45 AM", status: "Pending" },
+    { id: 103, patient: "Rahul Gupta", doctor: "Dr. Monika Tandan", treatment: "Root Canal", date: "2023-11-20", time: "02:15 PM", status: "Completed" },
+    { id: 104, patient: "Priya Sharma", doctor: "Dr. Shalini Grover", treatment: "Scaling", date: "2023-11-21", time: "09:00 AM", status: "Confirmed" },
+    { id: 105, patient: "John Doe", doctor: "Dr. Rajat Sethi", treatment: "Consultation", date: "2023-11-21", time: "04:30 PM", status: "Pending" },
 ];
