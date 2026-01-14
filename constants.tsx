@@ -139,13 +139,38 @@ export const TEAM: DoctorProfile[] = [
 ];
 
 export const CORPORATE_PARTNERS = [
-  "CGHS (Central Govt Health Scheme)",
-  "ECHS (Ex-Servicemen)",
+  // Empanelments / Panels
+  "CGHS (Central Govt. Health Scheme)",
+  "ECHS (Ex-Servicemen Contributory Health Scheme)",
+  "DGEHS (Delhi Govt. Employees Health Scheme)",
+  "BSNL",
+  "Delhi University (W.U.S.)",
+  "Power Grid Corporation of India",
+  "NTPC",
+  "BHEL",
+  "NHPC",
+  "ONGC",
+  "MMTC",
+  "STC",
+  "RITES",
+  "THDC",
+  
+  // Camps & Outreach
+  "Sherwood Convent School, Gurgaon",
+  "Summer Fields School, Gurgaon",
+  "Nokia, Gurgaon",
+  "Motorola",
+  "Ciena India",
   "Nokia Siemens Network",
-  "Maruti Suzuki Powertrain",
-  "American Montessori School",
-  "BACARDI (India)",
-  "Hughes Software"
+  "Accenture",
+  "E-Funds",
+  "Global Health Line 98.4",
+  "Hughes Software",
+  "Shine Foundation",
+  "Samuel Foundation",
+  "Hope Foundation",
+  "Youth Reach",
+  "Maruti Suzuki Powertrain"
 ];
 
 export const TESTIMONIALS: Testimonial[] = [
