@@ -1,5 +1,6 @@
 import React from 'react';
 import { Award, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export const Hero: React.FC = () => {
   return (
@@ -7,11 +8,6 @@ export const Hero: React.FC = () => {
       
       {/* Background Video Layer */}
       <div className="absolute inset-0 z-0">
-        {/* 
-           NOTE: Google Drive 'preview' links do NOT support background autoplay. 
-           We have replaced it with a direct MP4 link to a stock dental video to ensure visibility.
-           To use your own video, you must provide a direct URL to a raw .mp4 file.
-        */}
         <video 
           autoPlay 
           muted 
@@ -55,12 +51,12 @@ export const Hero: React.FC = () => {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4">
-            <a
-              href="#contact"
+            <Link
+              to="/contact-us"
               className="inline-flex justify-center items-center px-8 py-3.5 border border-transparent text-base font-bold rounded-lg text-white bg-brand-600 hover:bg-brand-700 transition-all shadow-lg hover:shadow-brand-500/30 transform hover:-translate-y-0.5"
             >
               Schedule Consultation
-            </a>
+            </Link>
             <a
               href="#services"
               className="inline-flex justify-center items-center px-8 py-3.5 border border-white/30 bg-white/10 backdrop-blur-sm text-base font-semibold rounded-lg text-white hover:bg-white/20 transition-all"

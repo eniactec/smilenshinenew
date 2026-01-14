@@ -1,12 +1,15 @@
-import { Stethoscope, Smile, ShieldCheck, Award, Zap, Users, Activity, Sparkles, Scan } from 'lucide-react';
+
+import { Stethoscope, Smile, ShieldCheck, Award, Zap, Users, Activity, Sparkles, Scan, Crown, Layers, Heart } from 'lucide-react';
 import { ServiceItem, DoctorProfile, NavItem, Testimonial, FAQItem } from './types';
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '/#home' },
-  { label: 'About Us', href: '/#about' },
-  { label: 'Our Team', href: '/#team' },
+  { label: 'About Us', href: '/about-us' },
+  { label: 'Dental Tourism', href: '/dental-tourism' },
+  { label: 'Infection Control', href: '/infection-control' },
   { label: 'Treatments', href: '/#services' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Patient Access', href: '/patient-access' },
+  { label: 'Contact Us', href: '/contact-us' },
 ];
 
 export const SERVICES: ServiceItem[] = [
@@ -16,9 +19,14 @@ export const SERVICES: ServiceItem[] = [
     icon: Zap
   },
   {
-    title: 'Root Canal Treatment',
-    description: 'Painless, single-sitting rotary instrument treatments for infected teeth.',
-    icon: Activity
+    title: 'Child Dentistry',
+    description: 'Specialized pedodontist care ensuring a comfortable experience for your little ones.',
+    icon: Smile
+  },
+  {
+    title: 'Teeth Scaling',
+    description: 'Ultrasonic scaling to remove plaque and tartar for healthy gums.',
+    icon: ShieldCheck
   },
   {
     title: 'Orthodontics',
@@ -26,34 +34,49 @@ export const SERVICES: ServiceItem[] = [
     icon: Users
   },
   {
-    title: 'Cosmetic Dentistry',
-    description: 'Zoom bleaching, veneers, and smile makeovers to help you win back your smile.',
+    title: 'Surgical & Non Surgical Extraction',
+    description: 'Safe and painless removal of damaged or impacted teeth.',
+    icon: Stethoscope
+  },
+  {
+    title: 'Tooth Colored Fillings & RCT',
+    description: 'Painless root canals and aesthetic nano-ceramic restorations.',
+    icon: Activity
+  },
+  {
+    title: 'Fixed-Partial Dentures',
+    description: 'Crowns and bridges to restore strength, shape, and function.',
+    icon: Crown
+  },
+  {
+    title: 'Teeth Whitening',
+    description: 'Zoom bleaching to restore your natural bright smile in one hour.',
     icon: Sparkles
   },
   {
-    title: 'Child Dentistry',
-    description: 'Specialized pedodontist care ensuring a comfortable experience for your little ones.',
-    icon: Smile
-  },
-  {
-    title: 'Gum Surgeries & Scaling',
-    description: 'Ultrasonic scaling and advanced periodontal surgeries for gum health.',
-    icon: ShieldCheck
-  },
-  {
-    title: 'Dentures & Prosthetics',
-    description: 'Complete and partial dentures to restore function and aesthetics.',
-    icon: Smile
-  },
-  {
-    title: 'Digital X-Rays',
+    title: 'Dental X-Ray',
     description: 'Low-radiation digital OPG and X-rays for precise diagnosis.',
     icon: Scan
   },
   {
-    title: 'Oral Surgery',
-    description: 'Extractions and surgical procedures handled by expert oral surgeons.',
-    icon: Stethoscope
+    title: 'Complete & Partial Dentures',
+    description: 'Comfortable and natural-looking solutions for replacing missing teeth.',
+    icon: Layers
+  },
+  {
+    title: 'Gum Surgeries',
+    description: 'Advanced periodontal surgeries to treat gum disease and restore health.',
+    icon: Heart
+  },
+  {
+    title: 'Laminates & Veneers',
+    description: 'Custom-made shells to cover front surface of teeth for a flawless smile.',
+    icon: Sparkles
+  },
+  {
+    title: 'Preventive Dental Care',
+    description: 'Routine check-ups and cleanings to prevent dental issues before they start.',
+    icon: ShieldCheck
   }
 ];
 
@@ -139,7 +162,6 @@ export const TEAM: DoctorProfile[] = [
 ];
 
 export const CORPORATE_PARTNERS = [
-  // Empanelments / Panels
   "CGHS (Central Govt. Health Scheme)",
   "ECHS (Ex-Servicemen Contributory Health Scheme)",
   "DGEHS (Delhi Govt. Employees Health Scheme)",
@@ -154,8 +176,6 @@ export const CORPORATE_PARTNERS = [
   "STC",
   "RITES",
   "THDC",
-  
-  // Camps & Outreach
   "Sherwood Convent School, Gurgaon",
   "Summer Fields School, Gurgaon",
   "Nokia, Gurgaon",
@@ -225,13 +245,4 @@ export const FAQS: FAQItem[] = [
     question: "Do you treat children?",
     answer: "Yes, we have specialized Pedodontists (child dental specialists) who are trained to manage children with extra care and patience, making their dental visit comfortable and fear-free."
   }
-];
-
-// Mock Data for Dashboard
-export const MOCK_APPOINTMENTS = [
-    { id: 101, patient: "Amit Verma", doctor: "Dr. Rajat Sethi", treatment: "Dental Implant", date: "2023-11-20", time: "10:30 AM", status: "Confirmed" },
-    { id: 102, patient: "Sarah Lee", doctor: "Dr. Varun Grover", treatment: "Orthodontics", date: "2023-11-20", time: "11:45 AM", status: "Pending" },
-    { id: 103, patient: "Rahul Gupta", doctor: "Dr. Monika Tandan", treatment: "Root Canal", date: "2023-11-20", time: "02:15 PM", status: "Completed" },
-    { id: 104, patient: "Priya Sharma", doctor: "Dr. Shalini Grover", treatment: "Scaling", date: "2023-11-21", time: "09:00 AM", status: "Confirmed" },
-    { id: 105, patient: "John Doe", doctor: "Dr. Rajat Sethi", treatment: "Consultation", date: "2023-11-21", time: "04:30 PM", status: "Pending" },
 ];

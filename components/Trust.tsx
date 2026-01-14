@@ -1,6 +1,7 @@
 import React from 'react';
 import { CORPORATE_PARTNERS } from '../constants';
 import { Building2, School, HeartHandshake, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export const Trust: React.FC = () => {
   const getIcon = (name: string) => {
@@ -49,12 +50,12 @@ export const Trust: React.FC = () => {
                         Contact us to discuss how we can work together.
                     </p>
                 </div>
-                <a 
-                    href="#contact"
+                <Link 
+                    to="/contact-us"
                     className="flex-shrink-0 px-8 py-4 bg-white text-brand-900 font-bold rounded-xl hover:bg-brand-50 transition-colors shadow-lg shadow-black/10 transform hover:-translate-y-0.5"
                 >
                     Get in Touch
-                </a>
+                </Link>
             </div>
         </div>
       </div>

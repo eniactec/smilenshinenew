@@ -1,28 +1,49 @@
 import React, { useState } from 'react';
 import { Menu, X, Phone, ChevronDown, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { NAV_ITEMS, SERVICES } from '../constants';
 
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isTreatmentsMobileOpen, setIsTreatmentsMobileOpen] = useState(false);
 
+  // Helper function to get link path based on service title
+  const getServiceLink = (title: string) => {
+    switch(title) {
+        case 'Dental Implants': return '/dental-implants';
+        case 'Child Dentistry': return '/child-dentistry';
+        case 'Teeth Scaling': return '/teeth-scaling';
+        case 'Orthodontics': return '/orthodontics';
+        case 'Surgical & Non Surgical Extraction': return '/oral-surgery';
+        case 'Tooth Colored Fillings & RCT': return '/root-canal';
+        case 'Fixed-Partial Dentures': return '/crowns-bridges';
+        case 'Teeth Whitening': return '/teeth-whitening';
+        case 'Dental X-Ray': return '/digital-xrays';
+        case 'Complete & Partial Dentures': return '/dentures';
+        case 'Gum Surgeries': return '/gum-surgeries';
+        case 'Laminates & Veneers': return '/laminates-veneers';
+        case 'Preventive Dental Care': return '/preventive-care';
+        default: return '/#services';
+    }
+  };
+
   return (
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex justify-between h-20 items-center">
           {/* Logo area */}
-          <div className="flex-shrink-0 flex items-center gap-2">
-            <div className="w-10 h-10 bg-brand-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+          <Link to="/" className="flex-shrink-0 flex items-center gap-2 group">
+            <div className="w-10 h-10 bg-brand-600 rounded-lg flex items-center justify-center text-white font-bold text-xl group-hover:bg-brand-700 transition-colors">
               S
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-slate-900 text-lg leading-tight">Smile 'n' Shine</span>
+              <span className="font-bold text-slate-900 text-lg leading-tight group-hover:text-brand-700 transition-colors">Smile 'n' Shine</span>
               <span className="text-xs text-brand-600 font-medium tracking-wide">DENTAL CARE CENTRE</span>
             </div>
-          </div>
+          </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
             {NAV_ITEMS.map((item) => {
               if (item.label === 'Treatments') {
                 return (
@@ -46,29 +67,63 @@ export const Navbar: React.FC = () => {
                                         We offer comprehensive dental care solutions using state-of-the-art technology and specialized doctors.
                                     </p>
                                 </div>
-                                <a href="#services" className="text-sm font-bold text-brand-600 hover:text-brand-700 flex items-center gap-2 group/link">
+                                <Link to="/services" className="text-sm font-bold text-brand-600 hover:text-brand-700 flex items-center gap-2 group/link">
                                     View All Services <ArrowRight size={16} className="group-hover/link:translate-x-1 transition-transform" />
-                                </a>
+                                </Link>
                             </div>
 
                             {/* Right Side: Grid of Services */}
-                            <div className="col-span-9 grid grid-cols-3 gap-x-6 gap-y-6">
-                                {SERVICES.map((service, idx) => (
-                                    <a href="#services" key={idx} className="flex items-start gap-3 p-2 -ml-2 rounded-lg hover:bg-slate-50 transition-colors group/item">
-                                        <div className="mt-1 w-8 h-8 rounded-full bg-slate-100 text-brand-500 flex items-center justify-center flex-shrink-0 group-hover/item:bg-brand-600 group-hover/item:text-white transition-all">
-                                            <service.icon size={16} />
-                                        </div>
-                                        <div>
-                                            <h5 className="font-semibold text-slate-900 text-sm mb-0.5 group-hover/item:text-brand-600 transition-colors">{service.title}</h5>
-                                            <p className="text-xs text-slate-500 line-clamp-2">{service.description}</p>
-                                        </div>
-                                    </a>
-                                ))}
+                            <div className="col-span-9 grid grid-cols-3 gap-x-6 gap-y-4">
+                                {SERVICES.map((service, idx) => {
+                                    const linkPath = getServiceLink(service.title);
+                                    
+                                    // Check if it's one of our special internal routes
+                                    const isSpecialRoute = linkPath.startsWith('/') && !linkPath.startsWith('/#');
+
+                                    if (isSpecialRoute) {
+                                        return (
+                                            <Link to={linkPath} key={idx} className="flex items-start gap-3 p-2 -ml-2 rounded-lg hover:bg-slate-50 transition-colors group/item">
+                                                <div className="mt-1 w-8 h-8 rounded-full bg-slate-100 text-brand-500 flex items-center justify-center flex-shrink-0 group-hover/item:bg-brand-600 group-hover/item:text-white transition-all">
+                                                    <service.icon size={16} />
+                                                </div>
+                                                <div>
+                                                    <h5 className="font-semibold text-slate-900 text-sm mb-0.5 group-hover/item:text-brand-600 transition-colors line-clamp-1">{service.title}</h5>
+                                                    <p className="text-xs text-slate-500 line-clamp-1">{service.description}</p>
+                                                </div>
+                                            </Link>
+                                        );
+                                    } else {
+                                        return (
+                                            <a href={linkPath} key={idx} className="flex items-start gap-3 p-2 -ml-2 rounded-lg hover:bg-slate-50 transition-colors group/item">
+                                                <div className="mt-1 w-8 h-8 rounded-full bg-slate-100 text-brand-500 flex items-center justify-center flex-shrink-0 group-hover/item:bg-brand-600 group-hover/item:text-white transition-all">
+                                                    <service.icon size={16} />
+                                                </div>
+                                                <div>
+                                                    <h5 className="font-semibold text-slate-900 text-sm mb-0.5 group-hover/item:text-brand-600 transition-colors line-clamp-1">{service.title}</h5>
+                                                    <p className="text-xs text-slate-500 line-clamp-1">{service.description}</p>
+                                                </div>
+                                            </a>
+                                        );
+                                    }
+                                })}
                             </div>
                         </div>
                     </div>
                   </div>
                 );
+              }
+
+              // Use Link for internal pages
+              if (['About Us', 'Dental Tourism', 'Contact Us', 'Infection Control'].includes(item.label)) {
+                  return (
+                    <Link
+                        key={item.label}
+                        to={item.href}
+                        className="text-slate-600 hover:text-brand-600 font-medium transition-colors text-sm"
+                    >
+                        {item.label}
+                    </Link>
+                  );
               }
 
               return (
@@ -81,13 +136,13 @@ export const Navbar: React.FC = () => {
                 </a>
               );
             })}
-            <a
-              href="#contact"
+            <Link
+              to="/contact-us"
               className="bg-brand-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-700 transition-colors flex items-center gap-2 shadow-lg shadow-brand-500/20 hover:shadow-brand-500/30"
             >
               <Phone size={16} />
               Book Appointment
-            </a>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -119,24 +174,66 @@ export const Navbar: React.FC = () => {
                            </button>
                            {isTreatmentsMobileOpen && (
                                <div className="pl-4 pr-2 grid grid-cols-1 gap-1 bg-slate-50/50 rounded-lg py-2 my-1">
-                                   {SERVICES.map((service, idx) => (
-                                       <a 
-                                           key={idx}
-                                           href="#services"
-                                           onClick={() => setIsOpen(false)}
-                                           className="flex items-center gap-3 px-3 py-2.5 text-sm text-slate-600 hover:text-brand-600 hover:bg-slate-100 rounded-md"
-                                       >
-                                           <div className="w-6 h-6 rounded-full bg-white border border-slate-200 flex items-center justify-center text-brand-500 shrink-0">
-                                              <service.icon size={12} />
-                                           </div>
-                                           {service.title}
-                                       </a>
-                                   ))}
+                                   <Link 
+                                       to="/services"
+                                       onClick={() => setIsOpen(false)}
+                                       className="flex items-center gap-3 px-3 py-2.5 text-sm font-bold text-brand-600 hover:bg-slate-100 rounded-md"
+                                   >
+                                       View All Services <ArrowRight size={14} />
+                                   </Link>
+                                   {SERVICES.map((service, idx) => {
+                                       const linkPath = getServiceLink(service.title);
+                                       const isSpecialRoute = linkPath.startsWith('/') && !linkPath.startsWith('/#');
+                                       
+                                       if (isSpecialRoute) {
+                                           return (
+                                               <Link 
+                                                   key={idx}
+                                                   to={linkPath}
+                                                   onClick={() => setIsOpen(false)}
+                                                   className="flex items-center gap-3 px-3 py-2.5 text-sm text-slate-600 hover:text-brand-600 hover:bg-slate-100 rounded-md"
+                                               >
+                                                   <div className="w-6 h-6 rounded-full bg-white border border-slate-200 flex items-center justify-center text-brand-500 shrink-0">
+                                                      <service.icon size={12} />
+                                                   </div>
+                                                   {service.title}
+                                               </Link>
+                                           );
+                                       } else {
+                                           return (
+                                               <a 
+                                                   key={idx}
+                                                   href={linkPath}
+                                                   onClick={() => setIsOpen(false)}
+                                                   className="flex items-center gap-3 px-3 py-2.5 text-sm text-slate-600 hover:text-brand-600 hover:bg-slate-100 rounded-md"
+                                               >
+                                                   <div className="w-6 h-6 rounded-full bg-white border border-slate-200 flex items-center justify-center text-brand-500 shrink-0">
+                                                      <service.icon size={12} />
+                                                   </div>
+                                                   {service.title}
+                                               </a>
+                                           );
+                                       }
+                                   })}
                                </div>
                            )}
                        </div>
                    );
                }
+               
+               if (['About Us', 'Dental Tourism', 'Contact Us', 'Infection Control'].includes(item.label)) {
+                   return (
+                       <Link
+                            key={item.label}
+                            to={item.href}
+                            onClick={() => setIsOpen(false)}
+                            className="block px-3 py-3 text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50 rounded-md"
+                        >
+                            {item.label}
+                        </Link>
+                   );
+               }
+
                return (
                   <a
                     key={item.label}
@@ -149,13 +246,13 @@ export const Navbar: React.FC = () => {
                );
             })}
             <div className="pt-4">
-              <a
-                href="#contact"
+              <Link
+                to="/contact-us"
                 onClick={() => setIsOpen(false)}
                 className="w-full bg-brand-600 text-white px-4 py-3 rounded-lg text-center font-semibold hover:bg-brand-700 block shadow-md"
               >
                 Book Appointment
-              </a>
+              </Link>
             </div>
           </div>
         </div>

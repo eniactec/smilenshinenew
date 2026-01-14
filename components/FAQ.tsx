@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PlusCircle, MinusCircle } from 'lucide-react';
 import { FAQS } from '../constants';
+import { Link } from 'react-router-dom';
 
 export const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -24,9 +25,9 @@ export const FAQ: React.FC = () => {
             </p>
             <p className="text-slate-600 font-medium">
               Can't find an answer? Please{' '}
-              <a href="#contact" className="text-brand-600 font-semibold underline hover:text-brand-700 decoration-2 underline-offset-2">
+              <Link to="/contact-us" className="text-brand-600 font-semibold underline hover:text-brand-700 decoration-2 underline-offset-2">
                 chat to our friendly team
-              </a>
+              </Link>
               .
             </p>
           </div>
