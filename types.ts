@@ -1,3 +1,4 @@
+
 import { LucideIcon } from 'lucide-react';
 
 export interface ServiceItem {
@@ -29,4 +30,46 @@ export interface NavItem {
 export interface FAQItem {
   question: string;
   answer: string;
+}
+
+// --- Database Types ---
+
+export type UserRole = 'admin' | 'doctor' | 'patient';
+
+export interface DB_Dentist {
+  id: string;
+  name: string;
+  specialization: string;
+  phone?: string;
+  email?: string;
+  user_id?: string;
+  employment_type?: 'regular' | 'visiting' | 'guest';
+  available_days?: number[]; // 0=Sun, 6=Sat
+}
+
+export interface DB_Slot {
+  id: string;
+  dentist_id: string;
+  slot_date: string;
+  start_time: string;
+  end_time: string;
+  is_booked: boolean;
+}
+
+export interface DB_Patient {
+  id: string;
+  name: string;
+  phone: string;
+  email: string;
+  created_at: string;
+}
+
+export interface DB_Appointment_Joined {
+  id: string;
+  status: 'booked' | 'confirmed' | 'completed' | 'cancelled';
+  reason: string;
+  dentist_id: string;
+  dentists: { name: string } | null;
+  patients: { name: string; phone: string; email?: string } | null;
+  availability_slots: { slot_date: string; start_time: string } | null;
 }

@@ -8,7 +8,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Dental Tourism', href: '/dental-tourism' },
   { label: 'Infection Control', href: '/infection-control' },
   { label: 'Treatments', href: '/#services' },
-  { label: 'Patient Access', href: '/patient-access' },
   { label: 'Contact Us', href: '/contact-us' },
 ];
 

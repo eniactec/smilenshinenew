@@ -1,7 +1,7 @@
 
-import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { Lock, Mail, Phone, Hash, Loader2, ArrowLeft, ShieldCheck, UserCircle, User } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
+import { Lock, Mail, Phone, Hash, Loader2, ArrowLeft, ShieldCheck, User, Stethoscope } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 export const Login: React.FC = () => {
@@ -114,6 +114,7 @@ export const Login: React.FC = () => {
 };
 
 export const Register: React.FC = () => {
+  const [searchParams] = useSearchParams();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -122,19 +123,43 @@ export const Register: React.FC = () => {
   const [success, setSuccess] = useState(false);
   const navigate = useNavigate();
 
+  const isStaffInvite = searchParams.get('type') === 'staff';
+
+  useEffect(() => {
+    const emailParam = searchParams.get('email');
+    const nameParam = searchParams.get('name');
+    if (emailParam) setEmail(decodeURIComponent(emailParam));
+    if (nameParam) setName(decodeURIComponent(nameParam));
+  }, [searchParams]);
+
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
 
     try {
+      let role = 'admin';
+
+      if (isStaffInvite) {
+        const { data: dentist, error: dentistError } = await supabase
+          .from('dentists')
+          .select('id')
+          .eq('email', email)
+          .single();
+
+        if (dentistError || !dentist) {
+          throw new Error('This email is not authorized for staff access. Please contact the administrator.');
+        }
+        role = 'doctor';
+      }
+
       const { data, error: signUpError } = await supabase.auth.signUp({
         email,
         password,
         options: {
           data: {
             full_name: name,
-            role: 'admin',
+            role: role,
           },
         },
       });
@@ -143,8 +168,6 @@ export const Register: React.FC = () => {
 
       if (data.user) {
         setSuccess(true);
-        // Automatically set session for demo purposes if email confirmation is off, 
-        // otherwise wait for user to confirm and redirect to login
         setTimeout(() => {
           navigate('/login');
         }, 3000);
@@ -163,9 +186,11 @@ export const Register: React.FC = () => {
           <div className="w-10 h-10 bg-brand-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">S</div>
           <span className="text-2xl font-bold text-slate-900">Smile 'n' Shine</span>
         </Link>
-        <h2 className="text-center text-3xl font-bold tracking-tight text-slate-900">Admin Registration</h2>
+        <h2 className="text-center text-3xl font-bold tracking-tight text-slate-900">
+          {isStaffInvite ? 'Staff Activation' : 'Admin Registration'}
+        </h2>
         <p className="mt-2 text-center text-sm text-slate-600">
-          Create a new administrative account for clinic management
+          {isStaffInvite ? 'Set your secure password to activate your account' : 'Create a new administrative account'}
         </p>
       </div>
 
@@ -188,6 +213,15 @@ export const Register: React.FC = () => {
                 </div>
               )}
               
+              {isStaffInvite && (
+                <div className="p-4 bg-blue-50 border border-blue-100 rounded-xl flex gap-3 mb-2">
+                   <Stethoscope className="text-blue-600 shrink-0" />
+                   <p className="text-xs text-blue-800">
+                     You are registering as a verified <strong>Medical Staff</strong> member.
+                   </p>
+                </div>
+              )}
+
               <div>
                 <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Full Name</label>
                 <div className="relative">
@@ -197,8 +231,9 @@ export const Register: React.FC = () => {
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="block w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 outline-none transition-all"
-                    placeholder="Admin Name"
+                    readOnly={isStaffInvite && !!name}
+                    className={`block w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 outline-none transition-all ${isStaffInvite && name ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : 'bg-slate-50 focus:bg-white focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500'}`}
+                    placeholder="Full Name"
                   />
                 </div>
               </div>
@@ -212,14 +247,15 @@ export const Register: React.FC = () => {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="block w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 outline-none transition-all"
-                    placeholder="admin@mysmilenshine.com"
+                    readOnly={isStaffInvite && !!email}
+                    className={`block w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 outline-none transition-all ${isStaffInvite && email ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : 'bg-slate-50 focus:bg-white focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500'}`}
+                    placeholder="email@mysmilenshine.com"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Secure Password</label>
+                <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Set Password</label>
                 <div className="relative">
                   <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400" size={18} />
                   <input
@@ -238,7 +274,7 @@ export const Register: React.FC = () => {
                 type="submit"
                 className="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-lg shadow-brand-500/20 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 focus:outline-none transition-all disabled:opacity-50"
               >
-                {loading ? <Loader2 className="animate-spin" size={20} /> : 'Create Admin Account'}
+                {loading ? <Loader2 className="animate-spin" size={20} /> : (isStaffInvite ? 'Activate Account' : 'Create Admin Account')}
               </button>
             </form>
           )}
