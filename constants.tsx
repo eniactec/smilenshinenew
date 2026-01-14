@@ -1,5 +1,5 @@
 import { Stethoscope, Smile, ShieldCheck, Award, Zap, Users, Activity, Sparkles, Scan } from 'lucide-react';
-import { ServiceItem, DoctorProfile, NavItem } from './types';
+import { ServiceItem, DoctorProfile, NavItem, Testimonial, FAQItem } from './types';
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '#home' },
@@ -61,7 +61,7 @@ export const DOCTOR: DoctorProfile = {
   name: 'Dr. Rajat Sethi',
   role: 'Principal Dentist & Implantologist',
   credentials: ['B.D.S.', 'FAGE', 'PGC (Implantology)'],
-  image: 'https://picsum.photos/id/1062/400/400',
+  image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=800&h=1000',
   bio: 'With over 20 years of experience, Dr. Sethi leads Smile \'n\' Shine with a commitment to excellence. Establish in 2003, the clinic has been awarded "Best Dental Clinic in Gurgaon" multiple times (2013, 2014, 2017).'
 };
 
@@ -146,4 +146,58 @@ export const CORPORATE_PARTNERS = [
   "American Montessori School",
   "BACARDI (India)",
   "Hughes Software"
+];
+
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    id: 1,
+    text: "I'd like to sincerely thank you and your team for giving me the appropriate advice for my first implant and for an excellently executed procedure. I really appreciate the attention to detail, friendly culture at your clinic and a very smooth treatment. It's been 3 months since crown placement and it seems to be a perfect fit.",
+    author: "Parul A",
+    role: "Implant Patient"
+  },
+  {
+    id: 2,
+    text: "I couldn't be happier with the braces and retainer treatment for my son. The level of professionalism exhibited by the entire team was exceptional. Their transparent pricing and clear communication set them apart. My son's smile is transformed, and it's all thanks to this skilled and caring team led by Dr Rajat and Dr Varun.",
+    author: "Adit Kohli",
+    role: "Orthodontics Patient"
+  },
+  {
+    id: 3,
+    text: "I had visited smile and shine dental and was in a lot of pain. The way doctor took care of the root canal was almost pain less and she was very friendly to talk to. She understood that I was paranoid with tooth ache and treatment and she took utmost care of that. Thanks a lot !!!!!!",
+    author: "Tushar Aggarwal",
+    role: "Root Canal Patient"
+  },
+  {
+    id: 4,
+    text: "I have been visiting the clinic for the last 3 years. The clinic maintenance standard are extremely good, very hygienic and always spic-and-span. Dr Isha who was treating me is very professional and has very good hand and had no problems with the implant, capping and other treatments provided to me.",
+    author: "Rajan Bakshi",
+    role: "Regular Patient"
+  }
+];
+
+export const FAQS: FAQItem[] = [
+  {
+    question: "Do I need to book an appointment in advance?",
+    answer: "Yes, we recommend booking an appointment to ensure minimal waiting time. However, we do accommodate walk-ins for emergencies depending on doctor availability."
+  },
+  {
+    question: "Is the Root Canal Treatment painful?",
+    answer: "Not at all. With modern rotary instruments and effective anesthesia, Root Canal Treatment is virtually painless. Most of our patients report little to no discomfort during the procedure."
+  },
+  {
+    question: "Do you accept insurance or corporate panels?",
+    answer: "Yes, we are empaneled with major organizations like CGHS, ECHS, and various corporate bodies. We also assist with insurance claims for covered procedures."
+  },
+  {
+    question: "What are your sterilization protocols?",
+    answer: "We follow strict international sterilization protocols. We use Class B Autoclaves, disposable consumables, and ensure all instruments are pouched and sterilized before every use to prevent cross-contamination."
+  },
+  {
+    question: "How long does a dental implant procedure take?",
+    answer: "The surgical placement of an implant usually takes 45-60 minutes. The total treatment time, including the healing period and final crown placement, typically ranges from 3 to 6 months depending on bone quality."
+  },
+  {
+    question: "Do you treat children?",
+    answer: "Yes, we have specialized Pedodontists (child dental specialists) who are trained to manage children with extra care and patience, making their dental visit comfortable and fear-free."
+  }
 ];

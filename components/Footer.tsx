@@ -22,21 +22,21 @@ export const Footer: React.FC = () => {
           <div>
             <h5 className="text-white font-bold text-lg mb-4">Treatments</h5>
             <ul className="space-y-2 text-sm">
-              <li><a href="#" className="hover:text-teal-400 transition-colors">Dental Implants</a></li>
-              <li><a href="#" className="hover:text-teal-400 transition-colors">Root Canal Therapy</a></li>
-              <li><a href="#" className="hover:text-teal-400 transition-colors">Orthodontics</a></li>
-              <li><a href="#" className="hover:text-teal-400 transition-colors">Cosmetic Dentistry</a></li>
-              <li><a href="#" className="hover:text-teal-400 transition-colors">Child Dentistry</a></li>
+              <li><a href="#" className="hover:text-brand-400 transition-colors">Dental Implants</a></li>
+              <li><a href="#" className="hover:text-brand-400 transition-colors">Root Canal Therapy</a></li>
+              <li><a href="#" className="hover:text-brand-400 transition-colors">Orthodontics</a></li>
+              <li><a href="#" className="hover:text-brand-400 transition-colors">Cosmetic Dentistry</a></li>
+              <li><a href="#" className="hover:text-brand-400 transition-colors">Child Dentistry</a></li>
             </ul>
           </div>
 
           <div>
             <h5 className="text-white font-bold text-lg mb-4">Quick Links</h5>
             <ul className="space-y-2 text-sm">
-              <li><a href="#about" className="hover:text-teal-400 transition-colors">About Us</a></li>
-              <li><a href="#technology" className="hover:text-teal-400 transition-colors">Technology</a></li>
-              <li><a href="#contact" className="hover:text-teal-400 transition-colors">Contact</a></li>
-              <li><a href="#" className="hover:text-teal-400 transition-colors">Privacy Policy</a></li>
+              <li><a href="#about" className="hover:text-brand-400 transition-colors">About Us</a></li>
+              <li><a href="#technology" className="hover:text-brand-400 transition-colors">Technology</a></li>
+              <li><a href="#contact" className="hover:text-brand-400 transition-colors">Contact</a></li>
+              <li><a href="#" className="hover:text-brand-400 transition-colors">Privacy Policy</a></li>
             </ul>
           </div>
 

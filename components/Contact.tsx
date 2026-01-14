@@ -3,12 +3,28 @@ import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 
 export const Contact: React.FC = () => {
   return (
-    <section id="contact" className="py-20 bg-slate-50 scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+    <section id="contact" className="relative py-20 lg:py-32 scroll-mt-24 min-h-[800px] flex items-center">
+      
+      {/* Background Map */}
+      <div className="absolute inset-0 z-0">
+         <iframe 
+            src="https://maps.google.com/maps?q=Smile%20'n'%20Shine%20Dental%20Care%20Centre%2C%2044%2C%20Madhya%20Marg%2C%20DLF%20City%20II%2C%20Gurgaon&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            width="100%" 
+            height="100%" 
+            style={{ border: 0 }} 
+            allowFullScreen={true} 
+            loading="lazy" 
+            title="Smile 'n' Shine Location"
+            className="w-full h-full grayscale-[10%]"
+        ></iframe>
+        <div className="absolute inset-0 bg-slate-900/10 pointer-events-none"></div>
+      </div>
+
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pointer-events-none">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
           
-          {/* Contact Info */}
-          <div>
+          {/* Contact Info Card */}
+          <div className="bg-white/95 backdrop-blur-md p-8 md:p-10 rounded-2xl shadow-2xl border border-white/50 pointer-events-auto">
             <h2 className="text-3xl font-bold text-slate-900 mb-6">Visit Our Centre</h2>
             <p className="text-slate-600 mb-10">
               Experience the best in dental care. We accept all major Credit & Debit Cards.
@@ -16,7 +32,7 @@ export const Contact: React.FC = () => {
 
             <div className="space-y-8">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center text-teal-700 flex-shrink-0">
+                <div className="w-12 h-12 bg-brand-100 rounded-full flex items-center justify-center text-brand-700 flex-shrink-0">
                   <MapPin size={24} />
                 </div>
                 <div>
@@ -29,7 +45,7 @@ export const Contact: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center text-teal-700 flex-shrink-0">
+                <div className="w-12 h-12 bg-brand-100 rounded-full flex items-center justify-center text-brand-700 flex-shrink-0">
                   <Phone size={24} />
                 </div>
                 <div>
@@ -40,7 +56,7 @@ export const Contact: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center text-teal-700 flex-shrink-0">
+                <div className="w-12 h-12 bg-brand-100 rounded-full flex items-center justify-center text-brand-700 flex-shrink-0">
                   <Mail size={24} />
                 </div>
                 <div>
@@ -50,7 +66,7 @@ export const Contact: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center text-teal-700 flex-shrink-0">
+                <div className="w-12 h-12 bg-brand-100 rounded-full flex items-center justify-center text-brand-700 flex-shrink-0">
                   <Clock size={24} />
                 </div>
                 <div>
@@ -64,29 +80,29 @@ export const Contact: React.FC = () => {
             </div>
           </div>
 
-          {/* Form */}
-          <div className="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+          {/* Form Card */}
+          <div className="bg-white/95 backdrop-blur-md p-8 md:p-10 rounded-2xl shadow-2xl border border-white/50 pointer-events-auto">
             <h3 className="text-2xl font-bold text-slate-900 mb-6">Book an Appointment</h3>
             <form className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">First Name</label>
-                  <input type="text" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="John" />
+                  <input type="text" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all bg-white/50" placeholder="John" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Last Name</label>
-                  <input type="text" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="Doe" />
+                  <input type="text" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all bg-white/50" placeholder="Doe" />
                 </div>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Phone Number</label>
-                <input type="tel" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="+91 98765 43210" />
+                <input type="tel" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all bg-white/50" placeholder="+91 98765 43210" />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Service of Interest</label>
-                <select className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all bg-white">
+                <select className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all bg-white/50">
                   <option>General Consultation</option>
                   <option>Dental Implants</option>
                   <option>Root Canal</option>
@@ -98,14 +114,14 @@ export const Contact: React.FC = () => {
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Message (Optional)</label>
-                <textarea rows={4} className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="Tell us about your concern..."></textarea>
+                <textarea rows={4} className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all bg-white/50" placeholder="Tell us about your concern..."></textarea>
               </div>
 
-              <button type="button" className="w-full bg-teal-600 text-white font-bold py-4 rounded-lg hover:bg-teal-700 transition-colors shadow-lg hover:shadow-teal-500/20">
+              <button type="button" className="w-full bg-brand-600 text-white font-bold py-4 rounded-lg hover:bg-brand-700 transition-colors shadow-lg hover:shadow-brand-500/20">
                 Confirm Booking
               </button>
-              <p className="text-xs text-center text-slate-400 mt-4">
-                By booking, you agree to our privacy policy. Your information is safe with us.
+              <p className="text-xs text-center text-slate-500 mt-4">
+                By booking, you agree to our privacy policy.
               </p>
             </form>
           </div>

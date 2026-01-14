@@ -13,21 +13,21 @@ export const Trust: React.FC = () => {
         
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {CORPORATE_PARTNERS.map((partner, idx) => (
-                <div key={idx} className="flex items-center gap-3 p-4 bg-slate-50 rounded-lg border border-slate-100 hover:border-teal-200 transition-colors">
-                    <Building2 className="text-teal-500 flex-shrink-0" size={20} />
+                <div key={idx} className="flex items-center gap-3 p-4 bg-slate-50 rounded-lg border border-slate-100 hover:border-brand-200 transition-colors">
+                    <Building2 className="text-brand-500 flex-shrink-0" size={20} />
                     <span className="text-sm font-semibold text-slate-700">{partner}</span>
                 </div>
             ))}
         </div>
 
-        <div className="mt-12 p-8 bg-blue-900 rounded-2xl text-white text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-12 p-8 bg-brand-900 rounded-2xl text-white text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
                 <h4 className="text-2xl font-bold mb-2">Corporate Dental Health Checks</h4>
-                <p className="text-blue-200 text-sm max-w-xl">
+                <p className="text-brand-200 text-sm max-w-xl">
                     We conduct regular camps at locations like American Montessori School, Nokia, Motorola, and more. Contact us to organize one for your organization.
                 </p>
             </div>
-            <button className="px-6 py-3 bg-white text-blue-900 font-bold rounded-lg hover:bg-blue-50 transition-colors">
+            <button className="px-6 py-3 bg-white text-brand-900 font-bold rounded-lg hover:bg-brand-50 transition-colors">
                 Partner With Us
             </button>
         </div>

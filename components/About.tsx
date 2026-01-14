@@ -10,7 +10,7 @@ export const About: React.FC = () => {
           
           {/* Image / Stats */}
           <div className="relative">
-            <div className="absolute -top-4 -left-4 w-24 h-24 bg-teal-100 rounded-full z-0"></div>
+            <div className="absolute -top-4 -left-4 w-24 h-24 bg-brand-100 rounded-full z-0"></div>
             <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-blue-50 rounded-full z-0"></div>
             <img
               src={DOCTOR.image}
@@ -32,7 +32,7 @@ export const About: React.FC = () => {
           {/* Content */}
           <div>
             <div className="mb-6">
-                <h2 className="text-teal-600 font-bold uppercase tracking-wide text-sm mb-2">About Our Clinic</h2>
+                <h2 className="text-brand-600 font-bold uppercase tracking-wide text-sm mb-2">About Our Clinic</h2>
                 <h3 className="text-3xl font-bold text-slate-900 mb-4">World-Class Dental Care Since 2003</h3>
                 <p className="text-slate-600 mb-6 leading-relaxed">
                     Smile 'n' Shine Dental Care Centre is an NABH accredited multi-specialty clinic providing comprehensive world-class dental treatments. Located centrally in Gurgaon, we are equipped with state-of-the-art technology to ensure precision and patient comfort.
@@ -41,12 +41,12 @@ export const About: React.FC = () => {
 
             <div className="mb-8 p-6 bg-slate-50 rounded-xl border border-slate-100">
                 <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm text-teal-600 font-bold text-lg flex-shrink-0">
+                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm text-brand-600 font-bold text-lg flex-shrink-0">
                         Dr.
                     </div>
                     <div>
                         <h4 className="text-xl font-bold text-slate-900">{DOCTOR.name}</h4>
-                        <p className="text-teal-700 font-medium mb-2">{DOCTOR.role}</p>
+                        <p className="text-brand-700 font-medium mb-2">{DOCTOR.role}</p>
                         <div className="flex flex-wrap gap-2 mb-3">
                             {DOCTOR.credentials.map((cred, i) => (
                                 <span key={i} className="px-2 py-1 bg-white border border-slate-200 rounded text-xs font-semibold text-slate-600">
@@ -67,7 +67,7 @@ export const About: React.FC = () => {
                     "Painless single-sitting Root Canal Treatment"
                 ].map((item, idx) => (
                     <li key={idx} className="flex items-start gap-3">
-                        <CheckCircle2 className="text-teal-500 flex-shrink-0 mt-0.5" size={20} />
+                        <CheckCircle2 className="text-brand-500 flex-shrink-0 mt-0.5" size={20} />
                         <span className="text-slate-700">{item}</span>
                     </li>
                 ))}
