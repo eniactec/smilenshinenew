@@ -1,0 +1,149 @@
+import { Stethoscope, Smile, ShieldCheck, Award, Zap, Users, Activity, Sparkles, Scan } from 'lucide-react';
+import { ServiceItem, DoctorProfile, NavItem } from './types';
+
+export const NAV_ITEMS: NavItem[] = [
+  { label: 'Home', href: '#home' },
+  { label: 'About Us', href: '#about' },
+  { label: 'Our Team', href: '#team' },
+  { label: 'Treatments', href: '#services' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export const SERVICES: ServiceItem[] = [
+  {
+    title: 'Dental Implants',
+    description: 'Permanent solutions for missing teeth using the most modern implant surgeries.',
+    icon: Zap
+  },
+  {
+    title: 'Root Canal Treatment',
+    description: 'Painless, single-sitting rotary instrument treatments for infected teeth.',
+    icon: Activity
+  },
+  {
+    title: 'Orthodontics',
+    description: 'Alignment correction for children and adults using the latest braces and aligners.',
+    icon: Users
+  },
+  {
+    title: 'Cosmetic Dentistry',
+    description: 'Zoom bleaching, veneers, and smile makeovers to help you win back your smile.',
+    icon: Sparkles
+  },
+  {
+    title: 'Child Dentistry',
+    description: 'Specialized pedodontist care ensuring a comfortable experience for your little ones.',
+    icon: Smile
+  },
+  {
+    title: 'Gum Surgeries & Scaling',
+    description: 'Ultrasonic scaling and advanced periodontal surgeries for gum health.',
+    icon: ShieldCheck
+  },
+  {
+    title: 'Dentures & Prosthetics',
+    description: 'Complete and partial dentures to restore function and aesthetics.',
+    icon: Smile
+  },
+  {
+    title: 'Digital X-Rays',
+    description: 'Low-radiation digital OPG and X-rays for precise diagnosis.',
+    icon: Scan
+  },
+  {
+    title: 'Oral Surgery',
+    description: 'Extractions and surgical procedures handled by expert oral surgeons.',
+    icon: Stethoscope
+  }
+];
+
+export const DOCTOR: DoctorProfile = {
+  name: 'Dr. Rajat Sethi',
+  role: 'Principal Dentist & Implantologist',
+  credentials: ['B.D.S.', 'FAGE', 'PGC (Implantology)'],
+  image: 'https://picsum.photos/id/1062/400/400',
+  bio: 'With over 20 years of experience, Dr. Sethi leads Smile \'n\' Shine with a commitment to excellence. Establish in 2003, the clinic has been awarded "Best Dental Clinic in Gurgaon" multiple times (2013, 2014, 2017).'
+};
+
+export const TEAM: DoctorProfile[] = [
+  {
+    name: 'Dr. Rajat Sethi',
+    role: 'Principal Dentist & Implantologist',
+    credentials: ['B.D.S.', 'FAGE', 'PGC (Implantology)'],
+    image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=400&h=400',
+    bio: 'Founder of Smile \'n\' Shine. Specialist in oral implantology, general dentistry, and aesthetic dentistry. Fellow of the prestigious Academy of General Education.'
+  },
+  {
+    name: 'Dr. Shilpa Goswami',
+    role: 'Consultant Dental Surgeon',
+    credentials: ['B.D.S.'],
+    image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=400&h=400',
+    bio: 'Consultant dental surgeon with a special interest in cosmetic dentistry. Active participant in continuing education programs.'
+  },
+  {
+    name: 'Dr. Isha Rastogi',
+    role: 'Consultant Dental Surgeon',
+    credentials: ['B.D.S.'],
+    image: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400&h=400',
+    bio: 'Specialist in cosmetic dentistry, dedicated to creating beautiful smiles and maintaining high standards of dental care.'
+  },
+  {
+    name: 'Dr. Shalini Grover',
+    role: 'Specialist Periodontist',
+    credentials: ['M.D.S.'],
+    image: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400&h=400',
+    bio: 'Specializes in prevention of gum disease, bone regenerative materials, treatment of bleeding gums, and cosmetic gum improvement.'
+  },
+  {
+    name: 'Dr. Varun Grover',
+    role: 'Orthodontist',
+    credentials: ['M.D.S.'],
+    image: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=400&h=400',
+    bio: 'Expert in self-ligation braces, lingual braces, and clear aligners. Has delivered world-class treatment across 25 clinics in Delhi NCR.'
+  },
+  {
+    name: 'Dr. Supreet Sawhney',
+    role: 'Oral Surgeon & Implantologist',
+    credentials: ['M.D.S.'],
+    image: 'https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&q=80&w=400&h=400',
+    bio: 'Specializes in managing complex dental implant cases, especially immediate loading implants and oral surgeries.'
+  },
+  {
+    name: 'Dr. Monika Tandan',
+    role: 'Visiting Consultant Endodontist',
+    credentials: ['M.D.S.'],
+    image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=400&h=400',
+    bio: 'Specializes in root canal treatments including single sitting RCTs, post cores, and advanced endodontic surgeries.'
+  },
+  {
+    name: 'Dr. Ankita Wali',
+    role: 'Endodontist',
+    credentials: ['M.D.S.'],
+    image: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400&h=400',
+    bio: 'Skilled in microscopic periapical surgeries and conservative dentistry. Has published multiple scientific articles in various journals.'
+  },
+  {
+    name: 'Dr. Piyush Tandon',
+    role: 'Consultant Prosthodontist',
+    credentials: ['M.D.S.'],
+    image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=400&h=400',
+    bio: 'In charge of complete and removable partial dentures. Associated with leading colleges and clinics in N.C.R.'
+  },
+  {
+    name: 'Dr. Payal Narula',
+    role: 'Visiting Pedodontist',
+    credentials: ['M.D.S.'],
+    image: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400&h=400',
+    bio: 'Specializes in child dentistry, space loss management, and root canal treatment in children.'
+  }
+];
+
+export const CORPORATE_PARTNERS = [
+  "CGHS (Central Govt Health Scheme)",
+  "ECHS (Ex-Servicemen)",
+  "Nokia Siemens Network",
+  "Maruti Suzuki Powertrain",
+  "American Montessori School",
+  "BACARDI (India)",
+  "Hughes Software"
+];
