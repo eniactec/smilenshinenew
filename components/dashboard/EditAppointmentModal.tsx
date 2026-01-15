@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Loader2, Save } from 'lucide-react';
 import { DB_Dentist, DB_Slot, DB_Appointment_Joined } from '../../types';
+import { sendEmail } from '../../lib/brevo';
 
 interface EditAppointmentModalProps {
   isOpen: boolean;
@@ -92,6 +93,37 @@ export const EditAppointmentModal: React.FC<EditAppointmentModalProps> = ({
             reason: formData.reason,
             status: formData.status
         });
+
+        // Email Notification
+        if (appointment.patients?.email) {
+            const statusChanged = formData.status !== appointment.status;
+            const dateChanged = formData.date !== appointment.availability_slots?.slot_date;
+            const timeChanged = finalSlotId !== originalSlotId;
+            
+            if (statusChanged || dateChanged || timeChanged) {
+                const doctor = dentists.find(d => d.id === formData.dentistId);
+                // Attempt to find start time for new slot if changed, else use existing
+                const newSlot = availableSlots.find(s => s.id === finalSlotId);
+                const timeStr = newSlot ? newSlot.start_time.substring(0, 5) : (appointment.availability_slots?.start_time.substring(0, 5));
+
+                await sendEmail(
+                    [{ email: appointment.patients.email, name: appointment.patients.name }],
+                    `Appointment Update - ${formData.status.toUpperCase()}`,
+                    `
+                    <h2>Appointment Updated</h2>
+                    <p>Dear ${appointment.patients.name},</p>
+                    <p>Your appointment status has been updated.</p>
+                    <p><strong>Status:</strong> ${formData.status.toUpperCase()}</p>
+                    <p><strong>Doctor:</strong> ${doctor?.name}</p>
+                    <p><strong>Date:</strong> ${formData.date}</p>
+                    <p><strong>Time:</strong> ${timeStr}</p>
+                    <br/>
+                    <p>If you have questions, please contact us.</p>
+                    `
+                );
+            }
+        }
+
         alert("Appointment updated successfully!");
         onClose();
     } catch (err: any) {

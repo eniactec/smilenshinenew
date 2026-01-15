@@ -96,13 +96,6 @@ export const TEAM: DoctorProfile[] = [
     bio: 'Founder of Smile \'n\' Shine. Specialist in oral implantology, general dentistry, and aesthetic dentistry. Fellow of the prestigious Academy of General Education.'
   },
   {
-    name: 'Dr. Shilpa Goswami',
-    role: 'Consultant Dental Surgeon',
-    credentials: ['B.D.S.'],
-    image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=400&h=400',
-    bio: 'Consultant dental surgeon with a special interest in cosmetic dentistry. Active participant in continuing education programs.'
-  },
-  {
     name: 'Dr. Isha Rastogi',
     role: 'Consultant Dental Surgeon',
     credentials: ['B.D.S.'],
@@ -136,13 +129,6 @@ export const TEAM: DoctorProfile[] = [
     credentials: ['M.D.S.'],
     image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=400&h=400',
     bio: 'Specializes in root canal treatments including single sitting RCTs, post cores, and advanced endodontic surgeries.'
-  },
-  {
-    name: 'Dr. Ankita Wali',
-    role: 'Endodontist',
-    credentials: ['M.D.S.'],
-    image: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400&h=400',
-    bio: 'Skilled in microscopic periapical surgeries and conservative dentistry. Has published multiple scientific articles in various journals.'
   },
   {
     name: 'Dr. Piyush Tandon',

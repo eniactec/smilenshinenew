@@ -97,9 +97,7 @@ export const Login: React.FC = () => {
           </form>
 
           <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col gap-4 text-center">
-            <Link to="/register" className="text-sm font-semibold text-brand-600 hover:text-brand-700">
-              New Clinic Manager? Register Admin Account
-            </Link>
+            {/* Admin Registration Link Removed */}
             <Link to="/patient-access" className="text-sm font-semibold text-slate-500 hover:text-slate-700">
               Are you a patient? Access your records here
             </Link>
@@ -125,6 +123,13 @@ export const Register: React.FC = () => {
 
   const isStaffInvite = searchParams.get('type') === 'staff';
 
+  // Secure this route: If not a staff invite, redirect to login
+  useEffect(() => {
+    if (!isStaffInvite) {
+      navigate('/login');
+    }
+  }, [isStaffInvite, navigate]);
+
   useEffect(() => {
     const emailParam = searchParams.get('email');
     const nameParam = searchParams.get('name');
@@ -138,20 +143,18 @@ export const Register: React.FC = () => {
     setError(null);
 
     try {
-      let role = 'admin';
+      // Strictly for staff activation logic
+      const { data: dentist, error: dentistError } = await supabase
+        .from('dentists')
+        .select('id')
+        .eq('email', email)
+        .single();
 
-      if (isStaffInvite) {
-        const { data: dentist, error: dentistError } = await supabase
-          .from('dentists')
-          .select('id')
-          .eq('email', email)
-          .single();
-
-        if (dentistError || !dentist) {
-          throw new Error('This email is not authorized for staff access. Please contact the administrator.');
-        }
-        role = 'doctor';
+      if (dentistError || !dentist) {
+        throw new Error('This email is not authorized for staff access. Please contact the administrator.');
       }
+      
+      const role = 'doctor';
 
       const { data, error: signUpError } = await supabase.auth.signUp({
         email,
@@ -173,11 +176,13 @@ export const Register: React.FC = () => {
         }, 3000);
       }
     } catch (err: any) {
-      setError(err.message || 'Registration failed. Please try again.');
+      setError(err.message || 'Activation failed. Please try again.');
     } finally {
       setLoading(false);
     }
   };
+
+  if (!isStaffInvite) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
@@ -187,10 +192,10 @@ export const Register: React.FC = () => {
           <span className="text-2xl font-bold text-slate-900">Smile 'n' Shine</span>
         </Link>
         <h2 className="text-center text-3xl font-bold tracking-tight text-slate-900">
-          {isStaffInvite ? 'Staff Activation' : 'Admin Registration'}
+          Staff Activation
         </h2>
         <p className="mt-2 text-center text-sm text-slate-600">
-          {isStaffInvite ? 'Set your secure password to activate your account' : 'Create a new administrative account'}
+          Set your secure password to activate your account
         </p>
       </div>
 
@@ -201,7 +206,7 @@ export const Register: React.FC = () => {
               <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <ShieldCheck size={32} />
               </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2">Account Created!</h3>
+              <h3 className="text-xl font-bold text-slate-900 mb-2">Account Active!</h3>
               <p className="text-slate-600 mb-6">Redirecting you to login portal...</p>
               <Loader2 className="animate-spin text-brand-600 mx-auto" />
             </div>
@@ -213,14 +218,12 @@ export const Register: React.FC = () => {
                 </div>
               )}
               
-              {isStaffInvite && (
-                <div className="p-4 bg-blue-50 border border-blue-100 rounded-xl flex gap-3 mb-2">
+              <div className="p-4 bg-blue-50 border border-blue-100 rounded-xl flex gap-3 mb-2">
                    <Stethoscope className="text-blue-600 shrink-0" />
                    <p className="text-xs text-blue-800">
                      You are registering as a verified <strong>Medical Staff</strong> member.
                    </p>
-                </div>
-              )}
+              </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Full Name</label>
@@ -231,8 +234,8 @@ export const Register: React.FC = () => {
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    readOnly={isStaffInvite && !!name}
-                    className={`block w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 outline-none transition-all ${isStaffInvite && name ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : 'bg-slate-50 focus:bg-white focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500'}`}
+                    readOnly={!!name}
+                    className={`block w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 outline-none transition-all ${name ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : 'bg-slate-50 focus:bg-white focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500'}`}
                     placeholder="Full Name"
                   />
                 </div>
@@ -247,8 +250,8 @@ export const Register: React.FC = () => {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    readOnly={isStaffInvite && !!email}
-                    className={`block w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 outline-none transition-all ${isStaffInvite && email ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : 'bg-slate-50 focus:bg-white focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500'}`}
+                    readOnly={!!email}
+                    className={`block w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 outline-none transition-all ${email ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : 'bg-slate-50 focus:bg-white focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500'}`}
                     placeholder="email@mysmilenshine.com"
                   />
                 </div>
@@ -274,7 +277,7 @@ export const Register: React.FC = () => {
                 type="submit"
                 className="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-lg shadow-brand-500/20 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 focus:outline-none transition-all disabled:opacity-50"
               >
-                {loading ? <Loader2 className="animate-spin" size={20} /> : (isStaffInvite ? 'Activate Account' : 'Create Admin Account')}
+                {loading ? <Loader2 className="animate-spin" size={20} /> : 'Activate Account'}
               </button>
             </form>
           )}

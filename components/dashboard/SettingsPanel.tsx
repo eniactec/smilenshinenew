@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Building, Stethoscope, UserPlus, Trash2, CalendarCheck, AlertCircle, Loader2, CalendarPlus, Check, Copy, RefreshCw } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { DB_Dentist } from '../../types';
+import { sendEmail } from '../../lib/brevo';
 
 interface SettingsPanelProps {
   dentists: DB_Dentist[];
@@ -31,8 +32,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ dentists, refreshD
         dentistId: '',
         startDate: new Date().toISOString().split('T')[0],
         endDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        startTime: '09:00',
-        endTime: '17:00',
+        startTime: '10:00',
+        endTime: '19:00',
         duration: 60,
         weekdays: [1, 2, 3, 4, 5, 6]
     });
@@ -79,8 +80,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ dentists, refreshD
                     p_dentist_id: doctorData.id,
                     p_start_date: startDate.toISOString().split('T')[0],
                     p_end_date: endDate.toISOString().split('T')[0],
-                    p_start_time: '09:00',
-                    p_end_time: '17:00',
+                    p_start_time: '10:00',
+                    p_end_time: '19:00',
                     p_duration_minutes: 60,
                     p_weekdays: newDoctor.available_days
                 });
@@ -89,6 +90,21 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ dentists, refreshD
             const link = `${window.location.origin}/#/register?type=staff&email=${encodeURIComponent(newDoctor.email)}&name=${encodeURIComponent(newDoctor.name)}`;
             setRegistrationLink(link);
             
+            // Send Invitation Email
+            await sendEmail(
+                [{ email: newDoctor.email, name: newDoctor.name }],
+                'Staff Portal Invitation - Smile n Shine',
+                `
+                <h2>Welcome to Smile 'n' Shine</h2>
+                <p>Dear ${newDoctor.name},</p>
+                <p>You have been added to our staff directory as a <strong>${newDoctor.specialization}</strong>.</p>
+                <p>Please click the link below to activate your account and set your password:</p>
+                <p><a href="${link}">${link}</a></p>
+                <br/>
+                <p>Best Regards,<br/>Admin Team</p>
+                `
+            );
+
             setNewDoctor({ name: '', specialization: '', phone: '', email: '', employment_type: 'regular', available_days: [1,2,3,4,5,6] });
             refreshDentists();
         } catch (err: any) {
@@ -287,7 +303,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ dentists, refreshD
                         </div>
                         <h4 className="font-bold text-emerald-900 mb-2">Profile Ready!</h4>
                         <div className="text-xs text-emerald-800 mb-4 bg-white/50 p-2 rounded-lg">
-                            Slots for next 30 days have been auto-generated.
+                            Invitation email sent to {newDoctor.email}
                         </div>
                         <p className="text-sm text-emerald-800 mb-4">
                           Share this link with the doctor to complete registration.

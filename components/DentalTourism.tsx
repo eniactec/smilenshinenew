@@ -1,3 +1,4 @@
+
 import React, { useEffect } from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
@@ -227,8 +228,8 @@ export const DentalTourism: React.FC = () => {
                                     <Phone size={20} />
                                 </div>
                                 <div>
-                                    <p className="text-xs text-slate-500 uppercase font-bold">Call Shruti</p>
-                                    <p className="text-lg font-bold text-slate-900">+91-9871233881</p>
+                                    <p className="text-xs text-slate-500 uppercase font-bold">Call Us</p>
+                                    <p className="text-lg font-bold text-slate-900">+91 9818201234</p>
                                 </div>
                             </div>
 
@@ -238,7 +239,7 @@ export const DentalTourism: React.FC = () => {
                                 </div>
                                 <div>
                                     <p className="text-xs text-slate-500 uppercase font-bold">Email Us</p>
-                                    <p className="text-lg font-bold text-slate-900">shruti@mysmilenshine.com</p>
+                                    <p className="text-lg font-bold text-slate-900">info@mysmilenshine.com</p>
                                 </div>
                             </div>
                         </div>

@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Loader2 } from 'lucide-react';
 import { DB_Dentist, DB_Slot } from '../../types';
+import { sendEmail } from '../../lib/brevo';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -31,6 +32,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     reason: 'General Consultation',
     date: new Date().toISOString().split('T')[0]
   });
+  const [isProcessing, setIsProcessing] = useState(false);
 
   // Updated handler to fetch slots with auto-advance when Doctor changes
   const handleInputChange = async (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -65,10 +67,39 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       alert("Please select a time slot.");
       return;
     }
+    
+    setIsProcessing(true);
+    
     try {
         await onBook(bookingForm);
-        alert("Appointment booked successfully!");
+
+        // Get details for email
+        const doctor = dentists.find(d => d.id === bookingForm.dentistId);
+        const slot = availableSlots.find(s => s.id === bookingForm.slotId);
+        const timeString = slot ? slot.start_time.substring(0, 5) : 'Scheduled Time';
+
+        // Send Email Confirmation to Patient
+        if (bookingForm.patientEmail) {
+            await sendEmail(
+                [{ email: bookingForm.patientEmail, name: bookingForm.patientName }],
+                'Appointment Confirmation - Smile n Shine',
+                `
+                <h2>Appointment Confirmed</h2>
+                <p>Dear ${bookingForm.patientName},</p>
+                <p>Your appointment has been successfully booked.</p>
+                <p><strong>Doctor:</strong> ${doctor?.name || 'Specialist'}</p>
+                <p><strong>Date:</strong> ${bookingForm.date}</p>
+                <p><strong>Time:</strong> ${timeString}</p>
+                <p><strong>Reason:</strong> ${bookingForm.reason}</p>
+                <br/>
+                <p>Please arrive 10 minutes early. If you need to reschedule, call us at +91-124-4013186 or +91-7065891234.</p>
+                `
+            );
+        }
+
+        alert("Appointment booked successfully! Confirmation sent.");
         onClose();
+        
         // Reset form
         setBookingForm({
             patientName: '',
@@ -81,6 +112,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         });
     } catch (err: any) {
         alert(`Booking failed: ${err.message}`);
+    } finally {
+        setIsProcessing(false);
     }
   };
 
@@ -214,10 +247,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
              <button 
                type="submit" 
-               disabled={!bookingForm.slotId}
-               className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl hover:bg-slate-800 transition-all shadow-lg shadow-slate-900/20 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed mt-4"
+               disabled={!bookingForm.slotId || isProcessing}
+               className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl hover:bg-slate-800 transition-all shadow-lg shadow-slate-900/20 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed mt-4 flex items-center justify-center gap-2"
              >
-               Confirm Booking
+               {isProcessing ? <Loader2 className="animate-spin" size={20} /> : 'Confirm Booking'}
              </button>
          </form>
       </div>
