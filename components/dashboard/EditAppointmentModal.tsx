@@ -9,7 +9,7 @@ interface EditAppointmentModalProps {
   appointment: DB_Appointment_Joined | null;
   dentists: DB_Dentist[];
   onUpdate: (id: string, oldSlotId: string | undefined, newData: any) => Promise<void>;
-  fetchSlots: (dentistId: string, date: string) => Promise<void>;
+  fetchSlots: (dentistId: string, date: string) => Promise<string | null>;
   availableSlots: DB_Slot[];
   isSlotsLoading: boolean;
 }

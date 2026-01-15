@@ -8,7 +8,7 @@ interface BookingModalProps {
   onClose: () => void;
   dentists: DB_Dentist[];
   onBook: (formData: any) => Promise<void>;
-  fetchSlots: (dentistId: string, date: string) => Promise<void>;
+  fetchSlots: (dentistId: string, date: string, findNextAvailable?: boolean) => Promise<string | null>;
   availableSlots: DB_Slot[];
   isSlotsLoading: boolean;
 }
@@ -32,16 +32,31 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     date: new Date().toISOString().split('T')[0]
   });
 
-  // Re-fetch slots when dentist or date changes
-  useEffect(() => {
-    if (bookingForm.dentistId && bookingForm.date) {
-      fetchSlots(bookingForm.dentistId, bookingForm.date);
-    }
-  }, [bookingForm.dentistId, bookingForm.date, fetchSlots]);
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  // Updated handler to fetch slots with auto-advance when Doctor changes
+  const handleInputChange = async (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
+    
     setBookingForm(prev => ({ ...prev, [name]: value }));
+
+    if (name === 'dentistId') {
+        setBookingForm(prev => ({ ...prev, slotId: '' })); // Reset slot
+        
+        if (value && bookingForm.date) {
+            // Enable auto-advance (true) to search for next available date if today is full
+            const foundDate = await fetchSlots(value, bookingForm.date, true);
+            if (foundDate && foundDate !== bookingForm.date) {
+                setBookingForm(prev => ({ ...prev, date: foundDate }));
+            }
+        }
+    }
+
+    if (name === 'date') {
+        setBookingForm(prev => ({ ...prev, slotId: '' })); // Reset slot
+        if (bookingForm.dentistId && value) {
+            // Strict date selection (false), do not auto-advance if user picks a specific date
+            await fetchSlots(bookingForm.dentistId, value, false);
+        }
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {

@@ -92,74 +92,97 @@ export const useDashboard = (userRole: UserRole) => {
     fetchDashboardData();
   }, [fetchDashboardData]);
 
-  // Slot Logic with JIT generation
-  const fetchSlots = useCallback(async (dentistId: string, date: string) => {
+  // Slot Logic with JIT generation and optional Look-Ahead
+  const fetchSlots = useCallback(async (dentistId: string, date: string, findNextAvailable: boolean = false) => {
     setIsSlotsLoading(true);
+    let foundDate = date;
+    let finalSlots: DB_Slot[] = [];
+
     try {
-      // 1. Attempt to fetch existing FREE slots
-      let { data, error } = await supabase
-        .from('availability_slots')
-        .select('*')
-        .eq('dentist_id', dentistId)
-        .eq('slot_date', date)
-        .eq('is_booked', false)
-        .order('start_time', { ascending: true });
+      // If findNextAvailable is true, we try up to 7 days ahead
+      const maxDays = findNextAvailable ? 7 : 1;
 
-      if (error) throw error;
+      for (let i = 0; i < maxDays; i++) {
+          const targetDateObj = new Date(date);
+          targetDateObj.setDate(targetDateObj.getDate() + i);
+          const targetDate = targetDateObj.toISOString().split('T')[0];
 
-      // 2. JIT Logic
-      if (!data || data.length === 0) {
-          // First check if ANY slots exist (even booked ones) to avoid generating duplicates on fully booked days
-          const { count } = await supabase
+          // 1. Attempt to fetch existing FREE slots
+          let { data, error } = await supabase
             .from('availability_slots')
-            .select('*', { count: 'exact', head: true })
+            .select('*')
             .eq('dentist_id', dentistId)
-            .eq('slot_date', date);
+            .eq('slot_date', targetDate)
+            .eq('is_booked', false)
+            .order('start_time', { ascending: true });
 
-          // Only generate if absolutely no slots exist for this doctor on this date
-          if (count === 0) {
-              const doctor = dentists.find(d => d.id === dentistId);
-              if (doctor) {
-                  const dayOfWeek = new Date(date + 'T12:00:00').getDay();
-                  
-                  let worksToday = false;
-                  if (doctor.available_days && doctor.available_days.length > 0) {
-                      worksToday = doctor.available_days.includes(dayOfWeek);
-                  } else if (doctor.employment_type === 'visiting') {
-                      worksToday = [1, 5].includes(dayOfWeek); // Mon, Fri
-                  } else if (doctor.employment_type === 'regular') {
-                      worksToday = dayOfWeek !== 0; // Mon-Sat
-                  }
+          if (error) throw error;
 
-                  if (worksToday) {
-                      await supabase.rpc('generate_slots', {
-                          p_dentist_id: dentistId,
-                          p_start_date: date,
-                          p_end_date: date,
-                          p_start_time: '09:00',
-                          p_end_time: '17:00',
-                          p_duration_minutes: 60,
-                          p_weekdays: [dayOfWeek]
-                      });
+          // 2. JIT Logic
+          if (!data || data.length === 0) {
+              // Check if ANY slots exist (even booked ones)
+              const { count } = await supabase
+                .from('availability_slots')
+                .select('*', { count: 'exact', head: true })
+                .eq('dentist_id', dentistId)
+                .eq('slot_date', targetDate);
 
-                      // Re-fetch
-                      const { data: refreshedData } = await supabase
-                          .from('availability_slots')
-                          .select('*')
-                          .eq('dentist_id', dentistId)
-                          .eq('slot_date', date)
-                          .eq('is_booked', false)
-                          .order('start_time', { ascending: true });
+              // Only generate if absolutely no slots exist for this doctor on this date
+              if (count === 0) {
+                  const doctor = dentists.find(d => d.id === dentistId);
+                  if (doctor) {
+                      const dayOfWeek = new Date(targetDate + 'T12:00:00').getDay();
                       
-                      if (refreshedData) data = refreshedData;
+                      let worksToday = false;
+                      if (doctor.available_days && doctor.available_days.length > 0) {
+                          worksToday = doctor.available_days.includes(dayOfWeek);
+                      } else if (doctor.employment_type === 'visiting') {
+                          worksToday = [1, 5].includes(dayOfWeek); // Mon, Fri
+                      } else if (doctor.employment_type === 'regular') {
+                          worksToday = dayOfWeek !== 0; // Mon-Sat
+                      }
+
+                      if (worksToday) {
+                          await supabase.rpc('generate_slots', {
+                              p_dentist_id: dentistId,
+                              p_start_date: targetDate,
+                              p_end_date: targetDate,
+                              p_start_time: '09:00',
+                              p_end_time: '17:00',
+                              p_duration_minutes: 60,
+                              p_weekdays: [dayOfWeek]
+                          });
+
+                          // Re-fetch after generation
+                          const { data: refreshedData } = await supabase
+                              .from('availability_slots')
+                              .select('*')
+                              .eq('dentist_id', dentistId)
+                              .eq('slot_date', targetDate)
+                              .eq('is_booked', false)
+                              .order('start_time', { ascending: true });
+                          
+                          if (refreshedData) data = refreshedData;
+                      }
                   }
               }
           }
+
+          // If we found slots, break the loop
+          if (data && data.length > 0) {
+              finalSlots = data;
+              foundDate = targetDate;
+              break;
+          }
       }
-      setAvailableSlots(data || []);
+      
+      setAvailableSlots(finalSlots);
+      return foundDate; // Return the date where slots were found
+
     } catch (err) {
       console.error('Error fetching slots:', err);
       setAvailableSlots([]);
+      return null;
     } finally {
       setIsSlotsLoading(false);
     }
