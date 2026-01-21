@@ -1,6 +1,6 @@
 
 import React, { useState, useRef } from 'react';
-import { Trash2, Edit2, Save, Eye, EyeOff, Loader2, UserPlus, Mail, Phone, Stethoscope, Link as LinkIcon, AlertTriangle, FileText, Award, Image, UploadCloud, X, Check, Copy } from 'lucide-react';
+import { Trash2, Edit2, Save, Eye, EyeOff, Loader2, UserPlus, Mail, Phone, Stethoscope, Link as LinkIcon, AlertTriangle, FileText, Award, Image, UploadCloud, X, Check, Copy, ShieldAlert } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { DB_Dentist } from '../../types';
 
@@ -9,14 +9,23 @@ interface SettingsPanelProps {
   refreshDentists: () => Promise<void>;
 }
 
-// Internal Toast Component
+// Modernized Toast Component
 const Toast = ({ message, type, onClose }: { message: string, type: 'success' | 'error', onClose: () => void }) => (
-  <div className={`fixed bottom-6 right-6 z-50 animate-slide-up flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border ${
-    type === 'success' ? 'bg-emerald-50 border-emerald-100 text-emerald-800' : 'bg-red-50 border-red-100 text-red-800'
+  <div className={`fixed bottom-6 right-6 z-50 animate-slide-up flex items-start gap-4 px-6 py-5 rounded-2xl shadow-2xl border backdrop-blur-xl max-w-md transition-all ${
+    type === 'success' 
+      ? 'bg-emerald-50/95 border-emerald-100 text-emerald-900' 
+      : 'bg-white/95 border-red-100 text-slate-800'
   }`}>
-    {type === 'success' ? <Check size={18} /> : <AlertTriangle size={18} />}
-    <p className="text-sm font-medium">{message}</p>
-    <button onClick={onClose} className="ml-2 hover:bg-black/5 p-1 rounded-full"><X size={14} /></button>
+    <div className={`mt-0.5 p-2.5 rounded-xl shrink-0 shadow-sm ${type === 'success' ? 'bg-emerald-100 text-emerald-600' : 'bg-red-50 text-red-500'}`}>
+        {type === 'success' ? <Check size={20} strokeWidth={3} /> : <ShieldAlert size={20} strokeWidth={2.5} />}
+    </div>
+    <div className="flex-1">
+        <h4 className={`font-bold text-sm mb-1 ${type === 'success' ? 'text-emerald-900' : 'text-red-600'}`}>
+            {type === 'success' ? 'Success' : 'Action Required'}
+        </h4>
+        <p className="text-sm leading-relaxed font-medium opacity-90 text-slate-600">{message}</p>
+    </div>
+    <button onClick={onClose} className="hover:bg-slate-100 p-2 rounded-lg transition-colors text-slate-400 hover:text-slate-600"><X size={16} /></button>
   </div>
 );
 
@@ -60,7 +69,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ dentists, refreshD
 
   const showToast = (message: string, type: 'success' | 'error') => {
     setToast({ message, type });
-    setTimeout(() => setToast(null), 5000);
+    // Auto-dismiss success messages quickly, keep errors longer
+    setTimeout(() => setToast(null), type === 'success' ? 4000 : 8000);
   };
 
   const resetDoctorForm = () => {
@@ -175,25 +185,11 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ dentists, refreshD
         .upload(filePath, file, { upsert: true });
 
       if (error) {
-          // If bucket not found, try to auto-create it (Smart Recovery)
+          // Check for "Bucket not found" or 404
           if (error.message.includes('Bucket not found') || (error as any).statusCode === '404') {
-              console.log("Bucket not found. Attempting auto-creation...");
-              const { error: createError } = await supabase.storage.createBucket(bucketName, { public: true });
-              
-              if (createError) {
-                  console.error("Auto-create failed:", createError);
-                  throw new Error(`Storage not configured. Please run the provided 'storage.sql' script in your Supabase dashboard to create the '${bucketName}' bucket.`);
-              }
-
-              // Retry Upload
-              const { error: retryError } = await supabase.storage
-                .from(bucketName)
-                .upload(filePath, file, { upsert: true });
-                
-              if (retryError) throw retryError;
-          } else {
-              throw error;
+              throw new Error(`Storage not configured. Please run the 'storage.sql' script in your Supabase SQL Editor.`);
           }
+          throw error;
       }
 
       // Get URL
@@ -206,7 +202,11 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ dentists, refreshD
 
     } catch (error: any) {
       console.error('Upload error:', error);
-      showToast(error.message || 'Failed to upload image.', 'error');
+      const msg = error.message.includes('row-level security') 
+        ? "Permission denied. Please run the 'storage.sql' script in Supabase." 
+        : (error.message || 'Failed to upload image.');
+        
+      showToast(msg, 'error');
     } finally {
       setIsUploading(false);
       // Reset input so same file can be selected again if needed
