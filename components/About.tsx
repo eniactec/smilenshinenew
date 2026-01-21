@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { CheckCircle2, Award } from 'lucide-react';
 import { DOCTOR } from '../constants';
@@ -13,7 +14,7 @@ export const About: React.FC = () => {
             <div className="absolute -top-4 -left-4 w-24 h-24 bg-brand-100 rounded-full z-0"></div>
             <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-blue-50 rounded-full z-0"></div>
             <img
-              src={DOCTOR.image}
+              src="https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/staff-photos/1768999243038_rrjboyqt5bd.jpeg"
               alt={DOCTOR.name}
               className="relative z-10 w-full rounded-2xl shadow-xl object-cover h-[500px]"
             />
