@@ -1,499 +1,543 @@
 
-import React, { useState, useEffect } from 'react';
-import { Building, Stethoscope, UserPlus, Trash2, CalendarCheck, AlertCircle, Loader2, CalendarPlus, Check, Copy, RefreshCw } from 'lucide-react';
+import React, { useState } from 'react';
+import { Trash2, Edit2, Save, Eye, EyeOff, Loader2, UserPlus, Mail, Phone, Stethoscope, Link as LinkIcon, AlertTriangle, FileText, Award, Image, UploadCloud, X } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { DB_Dentist } from '../../types';
-import { sendEmail } from '../../lib/brevo';
 
 interface SettingsPanelProps {
   dentists: DB_Dentist[];
-  refreshDentists: () => void;
+  refreshDentists: () => Promise<void>;
 }
 
 export const SettingsPanel: React.FC<SettingsPanelProps> = ({ dentists, refreshDentists }) => {
-    const [subTab, setSubTab] = useState<'general' | 'doctors' | 'schedule'>('general');
-    const [isGenerating, setIsGenerating] = useState(false);
-    const [isClearing, setIsClearing] = useState(false);
-    const [isCreatingDoctor, setIsCreatingDoctor] = useState(false);
-    const [registrationLink, setRegistrationLink] = useState<string | null>(null);
-    
-    // Doctor Add State
-    const [newDoctor, setNewDoctor] = useState({ 
-        name: '', 
-        specialization: '', 
-        phone: '', 
-        email: '',
-        employment_type: 'regular' as const,
-        available_days: [1, 2, 3, 4, 5, 6] // Default Mon-Sat
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isDeleting, setIsDeleting] = useState<string | null>(null);
+  
+  // Upload State
+  const [isDragging, setIsDragging] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  
+  // Form State
+  const [formData, setFormData] = useState<{
+    name: string;
+    specialization: string;
+    email: string;
+    phone: string;
+    employment_type: 'regular' | 'visiting' | 'guest';
+    is_visible: boolean;
+    available_days: number[];
+    bio: string;
+    image_url: string;
+    credentialsStr: string;
+  }>({
+    name: '',
+    specialization: '',
+    email: '',
+    phone: '',
+    employment_type: 'regular',
+    is_visible: true,
+    available_days: [1, 2, 3, 4, 5, 6], // Default Mon-Sat
+    bio: '',
+    image_url: '',
+    credentialsStr: ''
+  });
+
+  const resetDoctorForm = () => {
+    setEditingId(null);
+    setFormData({
+      name: '',
+      specialization: '',
+      email: '',
+      phone: '',
+      employment_type: 'regular',
+      is_visible: true,
+      available_days: [1, 2, 3, 4, 5, 6],
+      bio: '',
+      image_url: '',
+      credentialsStr: ''
     });
-    
-    // Slot Gen State
-    const [slotConfig, setSlotConfig] = useState({
-        dentistId: '',
-        startDate: new Date().toISOString().split('T')[0],
-        endDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        startTime: '10:00',
-        endTime: '19:00',
-        duration: 60,
-        weekdays: [1, 2, 3, 4, 5, 6]
+  };
+
+  const handleEdit = (dentist: DB_Dentist) => {
+    setEditingId(dentist.id);
+    setFormData({
+      name: dentist.name,
+      specialization: dentist.specialization,
+      email: dentist.email || '',
+      phone: dentist.phone || '',
+      employment_type: dentist.employment_type || 'regular',
+      is_visible: dentist.is_visible,
+      available_days: dentist.available_days || [],
+      bio: dentist.bio || '',
+      image_url: dentist.image_url || '',
+      credentialsStr: dentist.credentials ? dentist.credentials.join(', ') : ''
     });
+  };
 
-    const dayLabels = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+  // --- Image Upload Handlers ---
 
-    useEffect(() => {
-        if (!slotConfig.dentistId) return;
-        const doctor = dentists.find(d => d.id === slotConfig.dentistId);
-        if (doctor) {
-            if (doctor.available_days && doctor.available_days.length > 0) {
-                setSlotConfig(prev => ({ ...prev, weekdays: doctor.available_days! }));
-            } else if (doctor.employment_type === 'visiting') {
-                setSlotConfig(prev => ({ ...prev, weekdays: [1, 5] }));
-            } else if (doctor.employment_type === 'regular') {
-                setSlotConfig(prev => ({ ...prev, weekdays: [1, 2, 3, 4, 5, 6] }));
-            } else {
-                setSlotConfig(prev => ({ ...prev, weekdays: [] }));
-            }
-        }
-    }, [slotConfig.dentistId, dentists]);
+  const handleDrag = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === "dragenter" || e.type === "dragover") {
+      setIsDragging(true);
+    } else if (e.type === "dragleave") {
+      setIsDragging(false);
+    }
+  };
 
-    const handleAddDoctor = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setIsCreatingDoctor(true);
-        try {
-            const { data: doctorData, error: profileError } = await supabase.from('dentists').insert([{
-              name: newDoctor.name,
-              specialization: newDoctor.specialization,
-              email: newDoctor.email,
-              phone: newDoctor.phone,
-              employment_type: newDoctor.employment_type,
-              available_days: newDoctor.available_days
-            }]).select().single();
-            
-            if (profileError) throw profileError;
-            
-            if (doctorData) {
-                const startDate = new Date();
-                const endDate = new Date();
-                endDate.setDate(startDate.getDate() + 30);
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handleUpload(e.dataTransfer.files[0]);
+    }
+  };
 
-                await supabase.rpc('generate_slots', {
-                    p_dentist_id: doctorData.id,
-                    p_start_date: startDate.toISOString().split('T')[0],
-                    p_end_date: endDate.toISOString().split('T')[0],
-                    p_start_time: '10:00',
-                    p_end_time: '19:00',
-                    p_duration_minutes: 60,
-                    p_weekdays: newDoctor.available_days
-                });
-            }
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      handleUpload(e.target.files[0]);
+    }
+  };
 
-            const link = `${window.location.origin}/#/register?type=staff&email=${encodeURIComponent(newDoctor.email)}&name=${encodeURIComponent(newDoctor.name)}`;
-            setRegistrationLink(link);
-            
-            // Send Invitation Email
-            await sendEmail(
-                [{ email: newDoctor.email, name: newDoctor.name }],
-                'Staff Portal Invitation - Smile n Shine',
-                `
-                <h2>Welcome to Smile 'n' Shine</h2>
-                <p>Dear ${newDoctor.name},</p>
-                <p>You have been added to our staff directory as a <strong>${newDoctor.specialization}</strong>.</p>
-                <p>Please click the link below to activate your account and set your password:</p>
-                <p><a href="${link}">${link}</a></p>
-                <br/>
-                <p>Best Regards,<br/>Admin Team</p>
-                `
-            );
+  const handleUpload = async (file: File) => {
+    if (!file.type.startsWith('image/')) {
+      alert('Please upload an image file (PNG, JPG, etc).');
+      return;
+    }
+    
+    // Max size 5MB
+    if (file.size > 5 * 1024 * 1024) {
+        alert('File size too large. Please upload an image smaller than 5MB.');
+        return;
+    }
 
-            setNewDoctor({ name: '', specialization: '', phone: '', email: '', employment_type: 'regular', available_days: [1,2,3,4,5,6] });
-            refreshDentists();
-        } catch (err: any) {
-            alert('Error adding doctor: ' + err.message);
-        } finally {
-            setIsCreatingDoctor(false);
-        }
-    };
+    setIsUploading(true);
+    try {
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${Date.now()}_${Math.random().toString(36).substring(2)}.${fileExt}`;
+      const filePath = `staff-photos/${fileName}`;
 
-    const handleDeleteDoctor = async (id: string) => {
-        if (!confirm('Remove this specialist from the directory?')) return;
-        try {
-            const { error } = await supabase.from('dentists').delete().eq('id', id);
-            if (error) throw error;
-            refreshDentists();
-        } catch (err: any) {
-             alert('Error: ' + err.message);
-        }
-    };
+      // Upload to 'images' bucket (assuming it exists, standard in Supabase starters)
+      const { error: uploadError } = await supabase.storage
+        .from('images') 
+        .upload(filePath, file);
 
-    const toggleWeekday = (dayIndex: number, isAddingDoctor: boolean = false) => {
-        if (isAddingDoctor) {
-            setNewDoctor(prev => {
-                if (prev.available_days.includes(dayIndex)) {
-                    return { ...prev, available_days: prev.available_days.filter(d => d !== dayIndex) };
-                } else {
-                    return { ...prev, available_days: [...prev.available_days, dayIndex].sort() };
-                }
-            });
-        } else {
-            setSlotConfig(prev => {
-                if (prev.weekdays.includes(dayIndex)) {
-                    return { ...prev, weekdays: prev.weekdays.filter(d => d !== dayIndex) };
-                } else {
-                    return { ...prev, weekdays: [...prev.weekdays, dayIndex].sort() };
-                }
-            });
-        }
-    };
+      if (uploadError) throw uploadError;
 
-    const handleGenerateSlots = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!slotConfig.dentistId) {
-            alert('Please select a doctor');
-            return;
-        }
-        if (slotConfig.weekdays.length === 0) {
-            alert('Please select at least one day of the week.');
-            return;
-        }
+      const { data: { publicUrl } } = supabase.storage
+        .from('images')
+        .getPublicUrl(filePath);
 
-        setIsGenerating(true);
-        try {
-            const { error } = await supabase.rpc('generate_slots', {
-                p_dentist_id: slotConfig.dentistId,
-                p_start_date: slotConfig.startDate,
-                p_end_date: slotConfig.endDate,
-                p_start_time: slotConfig.startTime,
-                p_end_time: slotConfig.endTime,
-                p_duration_minutes: Number(slotConfig.duration),
-                p_weekdays: slotConfig.weekdays
-            });
-            if (error) throw error;
-            alert('Slots generated successfully based on the active schedule!');
-        } catch (err: any) {
-            alert('Failed: ' + err.message);
-        } finally {
-            setIsGenerating(false);
-        }
-    };
+      setFormData(prev => ({ ...prev, image_url: publicUrl }));
+    } catch (error: any) {
+      console.error('Upload error:', error);
+      alert('Failed to upload image. ensure the "images" bucket exists in your Supabase project with public access.');
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
-    const handleClearSlots = async () => {
-        if (!confirm("⚠️ This will delete ALL unbooked slots from the database. This allows the system to regenerate slots with the new 60-minute duration when you try to book. Are you sure?")) return;
+  // --- End Image Upload Handlers ---
+
+  const handleSaveDoctor = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+
+    try {
+      // Parse credentials string to array
+      const credentialsArray = formData.credentialsStr
+        .split(',')
+        .map(c => c.trim())
+        .filter(c => c.length > 0);
+
+      const payload = {
+        name: formData.name,
+        specialization: formData.specialization,
+        email: formData.email || null,
+        phone: formData.phone || null,
+        employment_type: formData.employment_type,
+        is_visible: formData.is_visible,
+        available_days: formData.available_days,
+        bio: formData.bio || null,
+        image_url: formData.image_url || null,
+        credentials: credentialsArray
+      };
+
+      if (editingId && editingId !== 'new') {
+        // Update
+        const { error } = await supabase
+          .from('dentists')
+          .update(payload)
+          .eq('id', editingId);
         
-        setIsClearing(true);
-        try {
-            const { error } = await supabase.from('availability_slots').delete().eq('is_booked', false);
-            if (error) throw error;
-            alert("All unbooked slots cleared. New 1-hour slots will be generated automatically when you try to book.");
-        } catch (err: any) {
-            alert('Error: ' + err.message);
-        } finally {
-            setIsClearing(false);
-        }
-    };
-
-    const copyToClipboard = () => {
-      if (registrationLink) {
-        navigator.clipboard.writeText(registrationLink);
-        alert('Registration link copied!');
+        if (error) throw error;
+      } else {
+        // Create
+        const { error } = await supabase
+          .from('dentists')
+          .insert([payload]);
+        
+        if (error) throw error;
       }
-    };
 
-    const getEmpTypeBadge = (type?: string) => {
-        switch(type) {
-            case 'visiting': return 'bg-amber-100 text-amber-700 border-amber-200';
-            case 'guest': return 'bg-purple-100 text-purple-700 border-purple-200';
-            default: return 'bg-slate-100 text-slate-600 border-slate-200';
-        }
-    };
+      await refreshDentists();
+      resetDoctorForm();
+    } catch (err: any) {
+      alert('Error saving staff member: ' + err.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
-    return (
-    <div className="max-w-5xl mx-auto w-full">
-        <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
-            <div>
-                <h1 className="text-2xl font-bold text-slate-900">Platform Management</h1>
-                <p className="text-slate-500 text-sm">Centralized control for Admins.</p>
-            </div>
+  const handleDeleteDoctor = async (id: string) => {
+        if (!confirm('Are you sure you want to permanently remove this specialist?\n\nThis will delete their schedule. This action cannot be undone.')) return;
+        
+        setIsDeleting(id);
+        try {
+            // STEP 1: Strict Check for Appointments (History)
+            const { count: appointmentCount, error: checkError } = await supabase
+                .from('appointments')
+                .select('id', { count: 'exact', head: true })
+                .eq('dentist_id', id);
+
+            if (checkError) throw checkError;
+
+            if (appointmentCount && appointmentCount > 0) {
+                alert(`⚠️ Action Blocked\n\nThis specialist has ${appointmentCount} appointment record(s).\n\nTo preserve patient history, you cannot delete this profile. Please toggle "Visible on Website" to off instead.`);
+                return;
+            }
+
+            // STEP 2: Clean up Slots
+            const { error: slotError } = await supabase
+                .from('availability_slots')
+                .delete()
+                .eq('dentist_id', id);
+
+            if (slotError) {
+                 throw new Error('Could not clear schedule slots. ' + slotError.message);
+            }
+
+            // STEP 3: Delete the Dentist
+            const { error: deleteError } = await supabase.from('dentists').delete().eq('id', id);
             
-            <div className="bg-slate-100 p-1 rounded-2xl inline-flex w-full md:w-auto">
-                <button onClick={() => setSubTab('general')} className={`flex-1 md:flex-none px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${subTab === 'general' ? 'bg-white text-brand-700 shadow-md' : 'text-slate-500 hover:text-slate-700'}`}>
-                    Profile
-                </button>
-                <button onClick={() => setSubTab('doctors')} className={`flex-1 md:flex-none px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${subTab === 'doctors' ? 'bg-white text-brand-700 shadow-md' : 'text-slate-500 hover:text-slate-700'}`}>
-                    Staff
-                </button>
-                 <button onClick={() => setSubTab('schedule')} className={`flex-1 md:flex-none px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${subTab === 'schedule' ? 'bg-white text-brand-700 shadow-md' : 'text-slate-500 hover:text-slate-700'}`}>
-                    Slots
-                </button>
-            </div>
-        </div>
+            if (deleteError) throw deleteError;
 
-        {subTab === 'general' && (
-            <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-                <div className="p-8 border-b border-slate-100">
-                    <div className="flex items-center gap-4 mb-8">
-                        <div className="p-3 bg-brand-50 rounded-2xl text-brand-600 shadow-sm"><Building size={24} /></div>
-                        <h3 className="text-xl font-bold text-slate-900">Global Settings</h3>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div className="col-span-1 md:col-span-2">
-                            <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Clinic Name</label>
-                            <input type="text" defaultValue="Smile 'n' Shine Dental Care Centre" className="w-full px-5 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 outline-none transition-all font-medium" />
-                        </div>
-                        <div>
-                            <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Primary Contact</label>
-                            <input type="email" defaultValue="admin@mysmilenshine.com" className="w-full px-5 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 outline-none transition-all font-medium" />
-                        </div>
-                    </div>
-                </div>
-            </div>
-        )}
+            await refreshDentists();
+            if (editingId === id) resetDoctorForm();
+            alert('Staff member removed successfully.');
+        } catch (err: any) {
+             console.error('Delete failed:', err);
+             alert('Error deleting staff: ' + err.message);
+        } finally {
+            setIsDeleting(null);
+        }
+  };
+  
+  const getInviteLink = (email: string, name: string) => {
+      const baseUrl = window.location.origin + window.location.pathname;
+      return `${baseUrl}#/register?type=staff&email=${encodeURIComponent(email)}&name=${encodeURIComponent(name)}`;
+  };
 
-        {subTab === 'doctors' && (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <div className="lg:col-span-2 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-                    <div className="p-6 border-b border-slate-100 bg-slate-50/50">
-                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-3">
-                             <Stethoscope size={20} className="text-brand-600" /> Authorized Staff
-                        </h3>
-                    </div>
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left">
-                            <thead className="bg-slate-50 text-[10px] text-slate-400 uppercase font-bold tracking-widest">
-                                <tr>
-                                    <th className="px-6 py-4">Specialist</th>
-                                    <th className="px-6 py-4">Role Type</th>
-                                    <th className="px-6 py-4 text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-100">
-                                {dentists.map(doc => (
-                                    <tr key={doc.id} className="hover:bg-brand-50/30">
-                                        <td className="px-6 py-4">
-                                            <span className="font-bold text-slate-900 block">{doc.name}</span>
-                                            <span className="text-xs text-slate-500">{doc.specialization}</span>
-                                        </td>
-                                        <td className="px-6 py-4">
-                                            <span className={`inline-block px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider border ${getEmpTypeBadge(doc.employment_type)}`}>
-                                                {doc.employment_type || 'regular'}
-                                            </span>
-                                        </td>
-                                        <td className="px-6 py-4 text-right">
-                                            <button onClick={() => handleDeleteDoctor(doc.id)} className="text-slate-400 hover:text-red-500 p-2.5 hover:bg-red-50 rounded-xl transition-all">
-                                                <Trash2 size={18} />
-                                            </button>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+  return (
+    <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center bg-slate-50/50 gap-4">
+         <div>
+            <h3 className="font-bold text-lg text-slate-900">Staff Management</h3>
+            <p className="text-sm text-slate-500">Manage doctors, set visibility, and configure profiles.</p>
+         </div>
+         {!editingId && (
+            <button 
+              onClick={() => setEditingId('new')}
+              className="bg-slate-900 text-white px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-slate-800 transition-colors shadow-lg shadow-slate-900/10"
+            >
+              <UserPlus size={18} /> Add Specialist
+            </button>
+         )}
+      </div>
 
-                <div className="bg-white rounded-3xl border border-slate-200 shadow-sm h-fit">
-                    <div className="p-6 border-b border-slate-100 bg-slate-50/50">
-                         <h3 className="text-lg font-bold text-slate-900 flex items-center gap-3">
-                             <UserPlus size={20} className="text-brand-600" /> Add Doctor
-                        </h3>
-                    </div>
-                    
-                    {registrationLink ? (
-                      <div className="p-6 bg-emerald-50 m-4 rounded-xl border border-emerald-100 text-center animate-fade-in-up">
-                        <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 mx-auto mb-3">
-                          <Check size={24} />
-                        </div>
-                        <h4 className="font-bold text-emerald-900 mb-2">Profile Ready!</h4>
-                        <div className="text-xs text-emerald-800 mb-4 bg-white/50 p-2 rounded-lg">
-                            Invitation email sent to {newDoctor.email}
-                        </div>
-                        <p className="text-sm text-emerald-800 mb-4">
-                          Share this link with the doctor to complete registration.
-                        </p>
-                        <div className="flex gap-2">
-                          <input readOnly value={registrationLink} className="flex-1 text-xs bg-white p-2 rounded border border-emerald-200" />
-                          <button onClick={copyToClipboard} className="p-2 bg-emerald-600 text-white rounded hover:bg-emerald-700">
-                            <Copy size={16} />
-                          </button>
-                        </div>
-                        <button 
-                          onClick={() => setRegistrationLink(null)} 
-                          className="mt-4 text-xs font-bold text-emerald-700 hover:underline"
-                        >
-                          Add Another
-                        </button>
-                      </div>
-                    ) : (
-                      <form onSubmit={handleAddDoctor} className="p-6 space-y-4">
-                          <div>
-                              <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Name</label>
-                              <input required value={newDoctor.name} onChange={e => setNewDoctor({...newDoctor, name: e.target.value})} type="text" className="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none text-sm" placeholder="Dr. Full Name" />
-                          </div>
-                          <div>
-                              <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Email (Login ID)</label>
-                              <input required value={newDoctor.email} onChange={e => setNewDoctor({...newDoctor, email: e.target.value})} type="email" className="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none text-sm" placeholder="doctor@mysmilenshine.com" />
-                          </div>
-                          <div>
-                              <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Specialization</label>
-                              <input required value={newDoctor.specialization} onChange={e => setNewDoctor({...newDoctor, specialization: e.target.value})} type="text" className="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none text-sm" placeholder="Endodontist" />
-                          </div>
-                          <div>
-                              <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Employment Type</label>
-                              <select 
-                                required 
-                                value={newDoctor.employment_type} 
-                                onChange={e => setNewDoctor({...newDoctor, employment_type: e.target.value as any})} 
-                                className="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none text-sm bg-white"
-                              >
-                                  <option value="regular">Regular (Mon-Sat)</option>
-                                  <option value="visiting">Visiting (Specific Days)</option>
-                                  <option value="guest">Guest (Ad-hoc)</option>
-                              </select>
+      <div className="p-6">
+        {editingId ? (
+           <form onSubmit={handleSaveDoctor} className="max-w-4xl mx-auto space-y-6 animate-fade-in">
+              <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                  <h4 className="font-bold text-slate-900 mb-6 flex items-center gap-2 border-b border-slate-200 pb-4">
+                     {editingId === 'new' ? <UserPlus size={20} className="text-brand-600"/> : <Edit2 size={20} className="text-brand-600"/>}
+                     {editingId === 'new' ? 'Add New Specialist' : 'Edit Specialist Details'}
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+                      
+                      {/* Left Column: Image Upload (Takes 4 cols on desktop) */}
+                      <div className="md:col-span-4 order-2 md:order-1">
+                          <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Profile Photo</label>
+                          <div 
+                              className={`relative group w-full aspect-[3/4] rounded-2xl border-2 border-dashed transition-all flex flex-col items-center justify-center cursor-pointer overflow-hidden bg-white ${isDragging ? 'border-brand-500 bg-brand-50' : 'border-slate-300 hover:border-brand-400 hover:bg-slate-50'}`}
+                              onDragEnter={handleDrag}
+                              onDragLeave={handleDrag}
+                              onDragOver={handleDrag}
+                              onDrop={handleDrop}
+                              onClick={() => document.getElementById('file-upload')?.click()}
+                          >
+                              {formData.image_url ? (
+                                  <>
+                                      <img src={formData.image_url} alt="Profile" className="w-full h-full object-cover" />
+                                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                          <div className="text-white font-bold flex flex-col items-center gap-2">
+                                              <UploadCloud size={24} />
+                                              <span className="text-xs">Change Photo</span>
+                                          </div>
+                                      </div>
+                                      <button 
+                                        type="button"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            setFormData(prev => ({ ...prev, image_url: '' }));
+                                        }}
+                                        className="absolute top-2 right-2 bg-white text-red-500 p-1.5 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-50"
+                                        title="Remove Image"
+                                      >
+                                          <X size={14} />
+                                      </button>
+                                  </>
+                              ) : (
+                                  <div className="text-center p-6">
+                                      <div className="w-12 h-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-brand-100 group-hover:text-brand-600 transition-colors">
+                                          <Image size={24} />
+                                      </div>
+                                      <p className="text-sm font-bold text-slate-600 mb-1">Click to Upload</p>
+                                      <p className="text-xs text-slate-400">or Drag & Drop</p>
+                                  </div>
+                              )}
+                              
+                              {isUploading && (
+                                  <div className="absolute inset-0 bg-white/90 backdrop-blur-sm flex items-center justify-center z-10">
+                                      <div className="text-center">
+                                          <Loader2 className="animate-spin text-brand-600 mx-auto mb-2" size={32} />
+                                          <p className="text-xs font-bold text-slate-600">Uploading...</p>
+                                      </div>
+                                  </div>
+                              )}
+                              
+                              <input 
+                                  id="file-upload" 
+                                  type="file" 
+                                  className="hidden" 
+                                  accept="image/*"
+                                  onChange={handleFileSelect}
+                              />
                           </div>
                           
-                          <div>
-                              <label className="block text-xs font-bold text-slate-400 uppercase mb-3">Working Days</label>
-                              <div className="flex flex-wrap gap-2">
-                                  {dayLabels.map((day, idx) => (
-                                      <button
-                                          key={idx}
-                                          type="button"
-                                          onClick={() => toggleWeekday(idx, true)}
-                                          className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
-                                              newDoctor.available_days.includes(idx)
-                                                  ? 'bg-slate-800 text-white shadow-md'
-                                                  : 'bg-white border border-slate-200 text-slate-400 hover:border-slate-300'
-                                          }`}
-                                      >
-                                          {day}
-                                      </button>
-                                  ))}
+                          <div className="mt-3">
+                              <label className="text-[10px] text-slate-400 font-bold uppercase mb-1 block">Or paste image URL:</label>
+                              <input 
+                                  type="text" 
+                                  value={formData.image_url} 
+                                  onChange={(e) => setFormData({...formData, image_url: e.target.value})}
+                                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs text-slate-600 focus:border-brand-500 outline-none"
+                                  placeholder="https://..."
+                              />
+                          </div>
+                      </div>
+
+                      {/* Right Column: Text Fields (Takes 8 cols) */}
+                      <div className="md:col-span-8 order-1 md:order-2 space-y-4">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                              {/* Basic Info */}
+                              <div>
+                                <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5">Full Name</label>
+                                <input 
+                                    required
+                                    type="text" 
+                                    value={formData.name}
+                                    onChange={e => setFormData({...formData, name: e.target.value})}
+                                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 outline-none bg-white"
+                                    placeholder="Dr. Name"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5">Specialization</label>
+                                <input 
+                                    required
+                                    type="text" 
+                                    value={formData.specialization}
+                                    onChange={e => setFormData({...formData, specialization: e.target.value})}
+                                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 outline-none bg-white"
+                                    placeholder="e.g. Orthodontist"
+                                />
+                              </div>
+                              
+                              {/* Contact Info */}
+                              <div>
+                                <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5">Email (For Login)</label>
+                                <div className="relative">
+                                    <Mail className="absolute left-3 top-3 text-slate-400" size={16} />
+                                    <input 
+                                        required
+                                        type="email" 
+                                        value={formData.email}
+                                        onChange={e => setFormData({...formData, email: e.target.value})}
+                                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 outline-none bg-white"
+                                        placeholder="doctor@clinic.com"
+                                    />
+                                </div>
+                              </div>
+                              <div>
+                                <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5">Phone</label>
+                                <div className="relative">
+                                    <Phone className="absolute left-3 top-3 text-slate-400" size={16} />
+                                    <input 
+                                        type="tel" 
+                                        value={formData.phone}
+                                        onChange={e => setFormData({...formData, phone: e.target.value})}
+                                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 outline-none bg-white"
+                                        placeholder="+91..."
+                                    />
+                                </div>
+                              </div>
+                              
+                              {/* Role & Visibility */}
+                              <div>
+                                <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5">Employment Type</label>
+                                <select
+                                    value={formData.employment_type}
+                                    onChange={e => setFormData({...formData, employment_type: e.target.value as any})}
+                                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 outline-none bg-white"
+                                >
+                                    <option value="regular">Regular (Mon-Sat)</option>
+                                    <option value="visiting">Visiting Consultant</option>
+                                    <option value="guest">Guest</option>
+                                </select>
+                              </div>
+
+                              <div className="flex items-center gap-4">
+                                <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 cursor-pointer w-full h-[50px] mt-6">
+                                    <input 
+                                        type="checkbox"
+                                        checked={formData.is_visible}
+                                        onChange={e => setFormData({...formData, is_visible: e.target.checked})}
+                                        className="w-5 h-5 text-brand-600 rounded focus:ring-brand-500 border-gray-300"
+                                    />
+                                    <span className="text-sm font-medium text-slate-700">Visible on Website</span>
+                                </label>
                               </div>
                           </div>
 
+                          {/* Extended Profile Fields */}
+                          <div>
+                            <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5 flex items-center gap-2">
+                                <Award size={14} /> Credentials (Tags)
+                            </label>
+                            <input 
+                                type="text" 
+                                value={formData.credentialsStr}
+                                onChange={e => setFormData({...formData, credentialsStr: e.target.value})}
+                                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 outline-none bg-white text-sm"
+                                placeholder="B.D.S., M.D.S. (Comma separated)"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5">Professional Bio</label>
+                            <textarea 
+                                rows={4}
+                                value={formData.bio}
+                                onChange={e => setFormData({...formData, bio: e.target.value})}
+                                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 outline-none bg-white text-sm leading-relaxed"
+                                placeholder="Write a short professional biography..."
+                            ></textarea>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+              <div className="flex gap-3 justify-end">
+                  <button 
+                    type="button" 
+                    onClick={resetDoctorForm}
+                    className="px-6 py-3 rounded-xl border border-slate-200 font-bold text-slate-600 hover:bg-slate-50 transition-colors"
+                  >
+                    Cancel
+                  </button>
+                  <button 
+                    type="submit" 
+                    disabled={isLoading}
+                    className="bg-brand-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-brand-700 transition-colors flex items-center gap-2 shadow-lg shadow-brand-500/20"
+                  >
+                    {isLoading ? <Loader2 className="animate-spin" size={20} /> : <Save size={20} />}
+                    Save Details
+                  </button>
+              </div>
+           </form>
+        ) : (
+           <div className="grid grid-cols-1 gap-4">
+              {dentists.map(dentist => (
+                  <div key={dentist.id} className="p-4 rounded-2xl border border-slate-100 flex flex-col md:flex-row items-start md:items-center justify-between hover:border-slate-300 transition-colors bg-white">
+                      <div className="flex items-center gap-4 mb-4 md:mb-0">
+                          <div className="w-12 h-12 rounded-full overflow-hidden bg-slate-100 shrink-0 border border-slate-200">
+                              {dentist.image_url ? (
+                                  <img src={dentist.image_url} alt={dentist.name} className="w-full h-full object-cover" />
+                              ) : (
+                                  <div className={`w-full h-full flex items-center justify-center text-lg font-bold ${dentist.is_visible ? 'bg-brand-50 text-brand-600' : 'bg-slate-100 text-slate-400'}`}>
+                                      {dentist.name.charAt(0)}
+                                  </div>
+                              )}
+                          </div>
+                          <div>
+                              <h4 className="font-bold text-slate-900 flex items-center gap-2">
+                                  {dentist.name}
+                                  {!dentist.is_visible && <EyeOff size={14} className="text-slate-400" />}
+                              </h4>
+                              <p className="text-sm text-slate-500 flex items-center gap-1">
+                                  <Stethoscope size={12} /> {dentist.specialization}
+                              </p>
+                              {dentist.email && (
+                                  <p className="text-xs text-slate-400 mt-1">{dentist.email}</p>
+                              )}
+                          </div>
+                      </div>
+                      
+                      <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                          {dentist.email && (
+                              <button 
+                                onClick={() => {
+                                    const link = getInviteLink(dentist.email!, dentist.name);
+                                    navigator.clipboard.writeText(link);
+                                    alert('Invite link copied to clipboard!');
+                                }}
+                                className="px-3 py-2 text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors border border-indigo-100"
+                              >
+                                  Copy Invite Link
+                              </button>
+                          )}
                           <button 
-                            type="submit" 
-                            disabled={isCreatingDoctor}
-                            className="w-full bg-slate-900 text-white font-bold py-3.5 rounded-xl hover:bg-slate-800 transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2"
+                            onClick={() => handleEdit(dentist)}
+                            className="p-2 text-slate-500 hover:bg-slate-100 hover:text-brand-600 rounded-lg transition-colors"
+                            title="Edit"
                           >
-                              {isCreatingDoctor ? <Loader2 className="animate-spin" size={18} /> : 'Create Profile & Get Link'}
+                            <Edit2 size={18} />
                           </button>
-                      </form>
-                    )}
-                </div>
-            </div>
+                          <button 
+                            onClick={() => handleDeleteDoctor(dentist.id)}
+                            disabled={isDeleting === dentist.id}
+                            className="p-2 text-slate-500 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors disabled:opacity-50"
+                            title="Remove"
+                          >
+                            {isDeleting === dentist.id ? <Loader2 size={18} className="animate-spin" /> : <Trash2 size={18} />}
+                          </button>
+                      </div>
+                  </div>
+              ))}
+
+              {dentists.length === 0 && (
+                  <div className="text-center py-12 text-slate-400 italic bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+                      No specialists found. Add one to get started.
+                  </div>
+              )}
+           </div>
         )}
-
-        {subTab === 'schedule' && (
-             <div className="bg-white rounded-3xl border border-slate-200 shadow-sm">
-                <div className="p-8">
-                    <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center gap-4">
-                            <div className="p-3 bg-brand-50 rounded-2xl text-brand-600 shadow-sm"><CalendarCheck size={24} /></div>
-                            <div>
-                                <h3 className="text-xl font-bold text-slate-900">Batch Slot Generator</h3>
-                                <p className="text-xs text-slate-500">Automatically generate open slots for doctors.</p>
-                            </div>
-                        </div>
-                        <button
-                            onClick={handleClearSlots}
-                            disabled={isClearing}
-                            className="flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 rounded-xl hover:bg-red-100 transition-colors text-xs font-bold border border-red-100"
-                        >
-                            {isClearing ? <Loader2 size={14} className="animate-spin" /> : <RefreshCw size={14} />}
-                            Clear Unbooked Slots
-                        </button>
-                    </div>
-                    
-                    <div className="mb-6 p-4 bg-blue-50 border border-blue-100 rounded-xl flex items-start gap-3">
-                        <AlertCircle className="text-blue-600 shrink-0 mt-0.5" size={18} />
-                        <p className="text-sm text-blue-800">
-                            <strong>Note:</strong> Slots are 60 minutes by default. If you see old 30-minute slots, click "Clear Unbooked Slots" above to reset the schedule, then use the booking form to auto-generate new ones or generate them here.
-                        </p>
-                    </div>
-
-                    <form onSubmit={handleGenerateSlots} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="col-span-1 md:col-span-2">
-                            <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Select Doctor</label>
-                            <select 
-                                required
-                                value={slotConfig.dentistId}
-                                onChange={e => setSlotConfig({...slotConfig, dentistId: e.target.value})}
-                                className="w-full px-5 py-3 rounded-xl border border-slate-200 outline-none font-medium"
-                            >
-                                <option value="">Choose a specialist...</option>
-                                {dentists.map(d => (
-                                    <option key={d.id} value={d.id}>
-                                        {d.name} ({d.employment_type || 'regular'})
-                                    </option>
-                                ))}
-                            </select>
-                        </div>
-
-                        {slotConfig.dentistId && (
-                            <div className="col-span-1 md:col-span-2 bg-slate-50 p-4 rounded-xl border border-slate-200">
-                                <label className="block text-xs font-bold text-slate-400 uppercase mb-3">Active Days (Auto-filled from profile)</label>
-                                <div className="flex flex-wrap gap-2">
-                                    {dayLabels.map((day, idx) => (
-                                        <button
-                                            key={idx}
-                                            type="button"
-                                            onClick={() => toggleWeekday(idx, false)}
-                                            className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all ${
-                                                slotConfig.weekdays.includes(idx)
-                                                    ? 'bg-brand-600 text-white shadow-md'
-                                                    : 'bg-white border border-slate-200 text-slate-400 hover:border-brand-300'
-                                            }`}
-                                        >
-                                            {day}
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-
-                        <div>
-                            <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Start Date</label>
-                            <input required type="date" value={slotConfig.startDate} onChange={e => setSlotConfig({...slotConfig, startDate: e.target.value})} className="w-full px-5 py-3 rounded-xl border border-slate-200 outline-none" />
-                        </div>
-                        <div>
-                            <label className="block text-xs font-bold text-slate-400 uppercase mb-2">End Date</label>
-                            <input required type="date" value={slotConfig.endDate} onChange={e => setSlotConfig({...slotConfig, endDate: e.target.value})} className="w-full px-5 py-3 rounded-xl border border-slate-200 outline-none" />
-                        </div>
-                        
-                        <div>
-                            <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Daily Start Time</label>
-                            <input required type="time" value={slotConfig.startTime} onChange={e => setSlotConfig({...slotConfig, startTime: e.target.value})} className="w-full px-5 py-3 rounded-xl border border-slate-200 outline-none" />
-                        </div>
-                        <div>
-                            <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Daily End Time</label>
-                            <input required type="time" value={slotConfig.endTime} onChange={e => setSlotConfig({...slotConfig, endTime: e.target.value})} className="w-full px-5 py-3 rounded-xl border border-slate-200 outline-none" />
-                        </div>
-
-                        <div>
-                            <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Slot Duration (Minutes)</label>
-                            <select 
-                                value={slotConfig.duration} 
-                                onChange={e => setSlotConfig({...slotConfig, duration: Number(e.target.value)})}
-                                className="w-full px-5 py-3 rounded-xl border border-slate-200 outline-none bg-white font-medium"
-                            >
-                                <option value="30">30 Minutes</option>
-                                <option value="45">45 Minutes</option>
-                                <option value="60">60 Minutes (Standard)</option>
-                                <option value="90">90 Minutes</option>
-                            </select>
-                        </div>
-
-                        <button 
-                            type="submit" 
-                            disabled={isGenerating}
-                            className="col-span-1 md:col-span-2 w-full bg-slate-900 text-white py-3.5 rounded-xl font-bold hover:bg-slate-800 transition-all flex items-center justify-center gap-2 mt-4 shadow-lg active:scale-95"
-                        >
-                            {isGenerating ? <Loader2 className="animate-spin" size={20} /> : <CalendarPlus size={20} />}
-                            {isGenerating ? 'Processing...' : 'Generate Open Slots'}
-                        </button>
-                    </form>
-                </div>
-             </div>
-        )}
+      </div>
     </div>
-    );
+  );
 };

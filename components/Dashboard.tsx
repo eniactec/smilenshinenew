@@ -14,6 +14,7 @@ import { PatientsList } from './dashboard/PatientsList';
 import { SettingsPanel } from './dashboard/SettingsPanel';
 import { BookingModal } from './dashboard/BookingModal';
 import { EditAppointmentModal } from './dashboard/EditAppointmentModal';
+import { DoctorProfileSettings } from './dashboard/DoctorProfileSettings';
 
 export const Dashboard: React.FC = () => {
   const navigate = useNavigate();
@@ -89,7 +90,7 @@ export const Dashboard: React.FC = () => {
                 <Menu size={24} />
               </button>
               <h2 className="text-lg font-bold text-slate-800 capitalize flex items-center gap-2">
-                 {activeTab === 'settings' ? 'Platform Settings' : activeTab}
+                 {activeTab === 'settings' ? 'Platform Settings' : (activeTab === 'profile' ? 'My Profile' : activeTab)}
               </h2>
             </div>
             
@@ -179,6 +180,12 @@ export const Dashboard: React.FC = () => {
                 {activeTab === 'settings' && (
                    <div className="space-y-6 animate-fade-in">
                        <SettingsPanel dentists={dentists} refreshDentists={fetchDentists} />
+                   </div>
+                )}
+
+                {activeTab === 'profile' && (
+                   <div className="space-y-6 animate-fade-in">
+                       <DoctorProfileSettings />
                    </div>
                 )}
             </div>

@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { LayoutDashboard, Calendar, Users, Settings, LogOut } from 'lucide-react';
+import { LayoutDashboard, Calendar, Users, Settings, LogOut, UserCircle } from 'lucide-react';
 import { UserRole } from '../../types';
 
 interface SidebarProps {
@@ -60,6 +60,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <NavItem id="overview" label="Overview" icon={LayoutDashboard} roles={['admin', 'doctor', 'patient']} />
             <NavItem id="appointments" label="Appointments" icon={Calendar} roles={['admin', 'doctor', 'patient']} />
             <NavItem id="patients" label="Patients" icon={Users} roles={['admin', 'doctor']} />
+            {/* Added Profile Tab for Doctors */}
+            <NavItem id="profile" label="My Profile" icon={UserCircle} roles={['doctor']} />
             <NavItem id="settings" label="Platform" icon={Settings} roles={['admin']} />
           </nav>
 

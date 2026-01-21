@@ -149,18 +149,7 @@ export const TEAM: DoctorProfile[] = [
 export const CORPORATE_PARTNERS = [
   "CGHS (Central Govt. Health Scheme)",
   "ECHS (Ex-Servicemen Contributory Health Scheme)",
-  "DGEHS (Delhi Govt. Employees Health Scheme)",
-  "BSNL",
-  "Delhi University (W.U.S.)",
-  "Power Grid Corporation of India",
-  "NTPC",
-  "BHEL",
-  "NHPC",
-  "ONGC",
-  "MMTC",
-  "STC",
-  "RITES",
-  "THDC",
+  "CAPF( central armed police forces)",
   "Sherwood Convent School, Gurgaon",
   "Summer Fields School, Gurgaon",
   "Nokia, Gurgaon",
@@ -176,6 +165,7 @@ export const CORPORATE_PARTNERS = [
   "Hope Foundation",
   "Youth Reach",
   "Maruti Suzuki Powertrain"
+  
 ];
 
 export const TESTIMONIALS: Testimonial[] = [

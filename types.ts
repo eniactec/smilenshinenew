@@ -45,6 +45,11 @@ export interface DB_Dentist {
   user_id?: string;
   employment_type?: 'regular' | 'visiting' | 'guest';
   available_days?: number[]; // 0=Sun, 6=Sat
+  // New Fields for Profile Page
+  bio?: string;
+  image_url?: string;
+  credentials?: string[];
+  is_visible?: boolean;
 }
 
 export interface DB_Slot {

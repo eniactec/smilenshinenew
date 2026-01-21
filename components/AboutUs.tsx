@@ -1,15 +1,37 @@
-import React, { useEffect } from 'react';
+
+import React, { useEffect, useState } from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
-import { DOCTOR, TEAM } from '../constants';
+import { DOCTOR } from '../constants';
 import { Awards } from './Awards';
 import { Trust } from './Trust';
 import { Testimonials } from './Testimonials';
-import { ShieldCheck, Award, Clock, MapPin, CheckCircle2, Stethoscope, Users, Building, Microscope, Scan } from 'lucide-react';
+import { ShieldCheck, Award, Clock, MapPin, CheckCircle2, Stethoscope, Users, Building, Microscope, Scan, Loader2 } from 'lucide-react';
+import { supabase } from '../lib/supabase';
+import { DB_Dentist } from '../types';
 
 export const AboutUs: React.FC = () => {
+  const [team, setTeam] = useState<DB_Dentist[]>([]);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+    const fetchTeam = async () => {
+        try {
+            const { data } = await supabase
+                .from('dentists')
+                .select('*')
+                .eq('is_visible', true)
+                .order('created_at', { ascending: true });
+            
+            if (data) setTeam(data);
+        } catch (e) {
+            console.error('Err', e);
+        } finally {
+            setLoading(false);
+        }
+    };
+    fetchTeam();
   }, []);
 
   return (
@@ -170,31 +192,41 @@ export const AboutUs: React.FC = () => {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                    {TEAM.map((member, idx) => (
-                        <div key={idx} className="bg-slate-50 rounded-xl overflow-hidden border border-slate-100 hover:shadow-lg transition-all group">
-                            <div className="aspect-square overflow-hidden relative">
-                                <img 
-                                    src={member.image} 
-                                    alt={member.name} 
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                                    <p className="text-white text-xs leading-relaxed line-clamp-4">{member.bio}</p>
+                {loading ? (
+                    <div className="flex justify-center"><Loader2 className="animate-spin text-brand-600" /></div>
+                ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                        {team.map((member, idx) => (
+                            <div key={member.id || idx} className="bg-slate-50 rounded-xl overflow-hidden border border-slate-100 hover:shadow-lg transition-all group flex flex-col">
+                                <div className="aspect-square overflow-hidden relative bg-slate-200">
+                                    {member.image_url ? (
+                                        <img 
+                                            src={member.image_url} 
+                                            alt={member.name} 
+                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                        />
+                                    ) : (
+                                        <div className="w-full h-full flex items-center justify-center text-slate-400 font-bold bg-slate-200 text-3xl">
+                                            {member.name.charAt(0)}
+                                        </div>
+                                    )}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                                        <p className="text-white text-xs leading-relaxed line-clamp-4">{member.bio}</p>
+                                    </div>
+                                </div>
+                                <div className="p-5 flex flex-col flex-grow">
+                                    <h4 className="font-bold text-slate-900 mb-1">{member.name}</h4>
+                                    <p className="text-brand-600 text-xs font-bold uppercase tracking-wide mb-3">{member.specialization}</p>
+                                    <div className="flex flex-wrap gap-1 mt-auto">
+                                        {member.credentials?.map((cred, i) => (
+                                            <span key={i} className="text-[10px] px-2 py-0.5 bg-white border border-slate-200 rounded text-slate-500">{cred}</span>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
-                            <div className="p-5">
-                                <h4 className="font-bold text-slate-900 mb-1">{member.name}</h4>
-                                <p className="text-brand-600 text-xs font-bold uppercase tracking-wide mb-3">{member.role}</p>
-                                <div className="flex flex-wrap gap-1">
-                                    {member.credentials.map((cred, i) => (
-                                        <span key={i} className="text-[10px] px-2 py-0.5 bg-white border border-slate-200 rounded text-slate-500">{cred}</span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+                        ))}
+                    </div>
+                )}
             </div>
         </section>
 
