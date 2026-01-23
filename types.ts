@@ -78,3 +78,15 @@ export interface DB_Appointment_Joined {
   patients: { name: string; phone: string; email?: string } | null;
   availability_slots: { slot_date: string; start_time: string } | null;
 }
+
+export interface SiteSettings {
+  id: number;
+  site_title: string;
+  site_tagline: string;
+  logo_url: string | null;
+  favicon_url: string | null;
+  logo_width: number;
+  logo_height: number;
+  show_site_identity: boolean;
+  show_branding_assets: boolean;
+}

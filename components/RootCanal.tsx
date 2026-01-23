@@ -44,7 +44,7 @@ export const RootCanal: React.FC = () => {
                     <div className="order-2 lg:order-1 relative">
                          <div className="absolute inset-0 bg-brand-100 rounded-2xl transform -rotate-3 opacity-50"></div>
                         <img 
-                            src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&q=80&w=1000" 
+                            src="https://cdn.prod.website-files.com/643984990d1ed0c4f16227e4/674d34a2825ea3c7749474fd_istockphoto-1094536004-612x612.jpg" 
                             alt="Tooth Colored Filling" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
                         />

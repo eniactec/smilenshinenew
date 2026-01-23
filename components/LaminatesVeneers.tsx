@@ -44,7 +44,7 @@ export const LaminatesVeneers: React.FC = () => {
                     <div className="order-2 lg:order-1 relative">
                         <div className="absolute inset-0 bg-fuchsia-100 rounded-2xl transform -rotate-3 opacity-50"></div>
                         <img 
-                            src="https://images.unsplash.com/photo-1600172454520-134a542a2255?auto=format&fit=crop&q=80&w=1000" 
+                            src="https://trusteddentalcare.com/wp-content/uploads/2024/05/Porcelain-Veneers-Being-Placed.jpg" 
                             alt="Smile Makeover" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
                         />

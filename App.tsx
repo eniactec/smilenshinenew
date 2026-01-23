@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { LandingPage } from './components/LandingPage';
 import { Dashboard } from './components/Dashboard';
@@ -22,8 +22,35 @@ import { DentalTourism } from './components/DentalTourism';
 import { ContactUs } from './components/ContactUs';
 import { InfectionControl } from './components/InfectionControl';
 import { Login, GuestLogin, Register } from './components/Auth';
+import { supabase } from './lib/supabase';
 
 const App: React.FC = () => {
+  
+  // Global Settings Fetch for Title/Favicon
+  useEffect(() => {
+    const fetchGlobalSettings = async () => {
+      try {
+        const { data } = await supabase.from('site_settings').select('*').eq('id', 1).single();
+        if (data) {
+          if (data.site_title) document.title = data.site_title;
+          
+          if (data.favicon_url) {
+            let link = document.querySelector("link[rel~='icon']") as HTMLLinkElement;
+            if (!link) {
+              link = document.createElement('link');
+              link.rel = 'icon';
+              document.getElementsByTagName('head')[0].appendChild(link);
+            }
+            link.href = data.favicon_url;
+          }
+        }
+      } catch (e) {
+        console.error("Failed to load site settings", e);
+      }
+    };
+    fetchGlobalSettings();
+  }, []);
+
   return (
     <Router>
       <Routes>

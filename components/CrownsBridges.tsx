@@ -96,7 +96,7 @@ export const CrownsBridges: React.FC = () => {
                     <div className="order-2 lg:order-1 relative">
                         <div className="absolute inset-0 bg-brand-200 rounded-2xl transform -rotate-3 opacity-30"></div>
                         <img 
-                            src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&q=80&w=1000" 
+                            src="https://img.freepik.com/free-vector/infographic-human-dental-bridge_1308-91618.jpg" 
                             alt="Dental Bridge" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
                         />
