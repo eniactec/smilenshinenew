@@ -64,7 +64,7 @@ export const InfectionControl: React.FC = () => {
                     <div className="relative">
                         <div className="absolute inset-0 bg-teal-100 rounded-2xl transform rotate-3 opacity-50"></div>
                         <img 
-                            src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=1000" 
+                            src="https://images.pexels.com/photos/6627731/pexels-photo-6627731.jpeg" 
                             alt="Sterile Dental Equipment" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
                         />
