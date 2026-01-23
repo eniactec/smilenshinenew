@@ -58,7 +58,7 @@ export const DentalImplants: React.FC = () => {
                     <div className="relative">
                         <div className="absolute inset-0 bg-brand-600 rounded-2xl transform rotate-3 opacity-10"></div>
                         <img 
-                            src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&q=80&w=1000" 
+                            src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&q=80&w=1000" 
                             alt="Dental Implant Model" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
                         />

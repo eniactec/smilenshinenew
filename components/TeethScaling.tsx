@@ -61,7 +61,7 @@ export const TeethScaling: React.FC = () => {
                     <div className="relative">
                         <div className="absolute inset-0 bg-emerald-100 rounded-2xl transform rotate-3 opacity-50"></div>
                         <img 
-                            src="https://images.unsplash.com/photo-1606811971618-4486d14f3f72?auto=format&fit=crop&q=80&w=1000" 
+                            src="https://images.unsplash.com/photo-1626736985932-c0df2ae07a2e?auto=format&fit=crop&q=80&w=1000" 
                             alt="Dental Scaling Procedure" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
                         />

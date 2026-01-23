@@ -66,7 +66,7 @@ export const SurgicalDentistry: React.FC = () => {
                     <div className="relative">
                         <div className="absolute inset-0 bg-blue-100 rounded-2xl transform rotate-3 opacity-50"></div>
                         <img 
-                            src="https://images.unsplash.com/photo-1606811971618-4486d14f3f72?auto=format&fit=crop&q=80&w=1000" 
+                            src="https://images.unsplash.com/photo-1660732205543-dfef1a8761f7?auto=format&fit=crop&q=80&w=1000" 
                             alt="Dental Surgeon" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
                         />
