@@ -6,6 +6,7 @@ import {
   DB_Dentist, 
   DB_Patient, 
   DB_Slot, 
+  DB_Enquiry,
   UserRole 
 } from '../types';
 
@@ -14,6 +15,7 @@ export const useDashboard = (userRole: UserRole) => {
   const [appointments, setAppointments] = useState<DB_Appointment_Joined[]>([]);
   const [patients, setPatients] = useState<DB_Patient[]>([]);
   const [dentists, setDentists] = useState<DB_Dentist[]>([]);
+  const [enquiries, setEnquiries] = useState<DB_Enquiry[]>([]);
   
   // Slot & Booking State
   const [availableSlots, setAvailableSlots] = useState<DB_Slot[]>([]);
@@ -30,8 +32,9 @@ export const useDashboard = (userRole: UserRole) => {
         dentists (name),
         patients (name, phone, email),
         availability_slots (id, slot_date, start_time)
-      `)
-      .order('created_at', { ascending: false });
+      `);
+      // We perform sorting client-side to handle the nested availability_slots relationship correctly
+      // as simple Supabase sorting on foreign tables has limitations in the JS client.
 
     if (userRole === 'doctor') {
       const { data: { user } } = await supabase.auth.getUser();
@@ -52,8 +55,23 @@ export const useDashboard = (userRole: UserRole) => {
     }
 
     const { data, error } = await query;
-    if (error) console.error('Error fetching appointments:', error);
-    else setAppointments(data as any);
+    if (error) {
+        console.error('Error fetching appointments:', error);
+    } else {
+        // Sort by Date and Time Ascending (Schedule View)
+        const sortedData = (data as any[]).sort((a, b) => {
+            const dateA = a.availability_slots?.slot_date || '9999-99-99';
+            const timeA = a.availability_slots?.start_time || '00:00:00';
+            const dateB = b.availability_slots?.slot_date || '9999-99-99';
+            const timeB = b.availability_slots?.start_time || '00:00:00';
+            
+            // Primary Sort: Date
+            if (dateA !== dateB) return dateA.localeCompare(dateB);
+            // Secondary Sort: Time
+            return timeA.localeCompare(timeB);
+        });
+        setAppointments(sortedData);
+    }
   }, [userRole]);
 
   const fetchPatients = useCallback(async () => {
@@ -75,17 +93,27 @@ export const useDashboard = (userRole: UserRole) => {
     else setDentists(data || []);
   }, []);
 
+  const fetchEnquiries = useCallback(async () => {
+    const { data, error } = await supabase
+      .from('enquiries')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) console.error('Error fetching enquiries:', error);
+    else setEnquiries(data || []);
+  }, []);
+
   const fetchDashboardData = useCallback(async () => {
     setIsLoading(true);
     if (userRole === 'admin') {
-      await Promise.all([fetchAppointments(), fetchPatients(), fetchDentists()]);
+      await Promise.all([fetchAppointments(), fetchPatients(), fetchDentists(), fetchEnquiries()]);
     } else if (userRole === 'doctor') {
-      await Promise.all([fetchAppointments(), fetchPatients(), fetchDentists()]);
+      await Promise.all([fetchAppointments(), fetchPatients(), fetchDentists(), fetchEnquiries()]);
     } else if (userRole === 'patient') {
       await fetchAppointments();
     }
     setIsLoading(false);
-  }, [userRole, fetchAppointments, fetchPatients, fetchDentists]);
+  }, [userRole, fetchAppointments, fetchPatients, fetchDentists, fetchEnquiries]);
 
   // Initial load
   useEffect(() => {
@@ -280,6 +308,7 @@ export const useDashboard = (userRole: UserRole) => {
     appointments,
     patients,
     dentists,
+    enquiries,
     availableSlots,
     isSlotsLoading,
     fetchSlots,

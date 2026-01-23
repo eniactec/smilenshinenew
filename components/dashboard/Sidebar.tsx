@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { LayoutDashboard, Calendar, Users, Settings, LogOut, UserCircle } from 'lucide-react';
+import { LayoutDashboard, Calendar, Users, Settings, LogOut, UserCircle, MessageSquare } from 'lucide-react';
 import { UserRole } from '../../types';
 
 interface SidebarProps {
@@ -40,15 +40,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Mobile Overlay */}
       {isSidebarOpen && (
         <div 
-          className="fixed inset-0 bg-slate-900/50 z-40 lg:hidden backdrop-blur-sm"
+          className="fixed inset-0 bg-slate-900/50 z-40 lg:hidden backdrop-blur-sm transition-opacity"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
 
       {/* Sidebar */}
-      <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-white transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+      <aside 
+        className={`
+          fixed lg:static inset-y-0 left-0 z-50 w-64 bg-slate-900 text-white 
+          transition-transform duration-300 ease-in-out shrink-0
+          ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+        `}
+      >
         <div className="h-full flex flex-col p-4">
-          <div className="flex items-center gap-3 px-4 py-6 mb-6">
+          {/* Logo Section */}
+          <div className="flex items-center gap-3 px-4 py-6 mb-6 shrink-0">
              <div className="w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-brand-500/50">S</div>
              <div>
                <h1 className="text-xl font-bold tracking-tight">Smile 'n' Shine</h1>
@@ -56,20 +63,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
              </div>
           </div>
 
-          <nav className="flex-1 space-y-1">
+          {/* Navigation */}
+          <nav className="flex-1 space-y-1 overflow-y-auto custom-scrollbar">
             <NavItem id="overview" label="Overview" icon={LayoutDashboard} roles={['admin', 'doctor', 'patient']} />
             <NavItem id="appointments" label="Appointments" icon={Calendar} roles={['admin', 'doctor', 'patient']} />
             <NavItem id="patients" label="Patients" icon={Users} roles={['admin', 'doctor']} />
-            {/* Added Profile Tab for Doctors */}
+            <NavItem id="enquiries" label="Enquiries" icon={MessageSquare} roles={['admin', 'doctor']} />
             <NavItem id="profile" label="My Profile" icon={UserCircle} roles={['doctor']} />
             <NavItem id="settings" label="Platform" icon={Settings} roles={['admin']} />
           </nav>
 
-          <div className="mt-auto pt-6 border-t border-slate-800">
+          {/* Footer Profile Section */}
+          <div className="mt-auto pt-6 border-t border-slate-800 shrink-0">
             <div className="px-4 mb-4">
                <p className="text-xs text-slate-500 uppercase font-bold mb-1">Logged in as</p>
                <div className="flex items-center gap-2">
-                 <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
+                 <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
                  <span className="text-sm font-medium capitalize text-slate-300">{userRole}</span>
                </div>
             </div>

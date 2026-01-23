@@ -79,6 +79,27 @@ export interface DB_Appointment_Joined {
   availability_slots: { slot_date: string; start_time: string } | null;
 }
 
+export interface DB_Enquiry {
+  id: string;
+  created_at: string;
+  name: string;
+  phone: string;
+  email: string;
+  message: string;
+  source_page: string;
+  status: 'new' | 'follow_up' | 'converted' | 'general' | 'spam';
+  ip_address?: string;
+  user_agent?: string;
+}
+
+export interface DB_EnquiryNote {
+  id: string;
+  created_at: string;
+  enquiry_id: string;
+  note: string;
+  created_by?: string;
+}
+
 export interface SiteSettings {
   id: number;
   site_title: string;

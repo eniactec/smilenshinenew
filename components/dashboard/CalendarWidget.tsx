@@ -27,9 +27,16 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({ appointments, us
   const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
   const changeMonth = (offset: number) => {
-    const nextDate = new Date(currentCalendarDate);
-    nextDate.setMonth(nextDate.getMonth() + offset);
-    setCurrentCalendarDate(nextDate);
+    setCurrentCalendarDate((prev) => {
+      const newDate = new Date(prev);
+      newDate.setDate(1); // Reset to 1st to avoid skipping months with fewer days
+      newDate.setMonth(newDate.getMonth() + offset);
+      return newDate;
+    });
+  };
+
+  const goToToday = () => {
+      setCurrentCalendarDate(new Date());
   };
 
   return (
@@ -41,7 +48,13 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({ appointments, us
           <button onClick={() => changeMonth(1)} className="p-2 hover:bg-white rounded-xl border border-slate-200 text-slate-600 transition-all"><ChevronRight size={20} /></button>
         </div>
         <div className="flex gap-2">
-          <button onClick={() => setCurrentCalendarDate(new Date())} className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all">Today</button>
+          <button 
+            type="button"
+            onClick={goToToday} 
+            className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all active:scale-95"
+          >
+            Today
+          </button>
         </div>
       </div>
       

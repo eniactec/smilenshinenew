@@ -12,6 +12,12 @@ interface BookingModalProps {
   fetchSlots: (dentistId: string, date: string, findNextAvailable?: boolean) => Promise<string | null>;
   availableSlots: DB_Slot[];
   isSlotsLoading: boolean;
+  initialData?: {
+    name: string;
+    phone: string;
+    email?: string;
+    reason?: string;
+  } | null;
 }
 
 export const BookingModal: React.FC<BookingModalProps> = ({
@@ -21,7 +27,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   onBook,
   fetchSlots,
   availableSlots,
-  isSlotsLoading
+  isSlotsLoading,
+  initialData
 }) => {
   const [bookingForm, setBookingForm] = useState({
     patientName: '',
@@ -33,6 +40,31 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     date: new Date().toISOString().split('T')[0]
   });
   const [isProcessing, setIsProcessing] = useState(false);
+
+  // Pre-fill data if provided
+  useEffect(() => {
+    if (initialData && isOpen) {
+        setBookingForm(prev => ({
+            ...prev,
+            patientName: initialData.name,
+            patientPhone: initialData.phone,
+            patientEmail: initialData.email || '',
+            // If reason is part of pre-defined list, select it, else default
+            reason: 'General Consultation' 
+        }));
+    } else if (!isOpen) {
+        // Reset when closed
+        setBookingForm({
+            patientName: '',
+            patientPhone: '',
+            patientEmail: '',
+            dentistId: '',
+            slotId: '',
+            reason: 'General Consultation',
+            date: new Date().toISOString().split('T')[0]
+        });
+    }
+  }, [initialData, isOpen]);
 
   // Updated handler to fetch slots with auto-advance when Doctor changes
   const handleInputChange = async (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -100,16 +132,6 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         alert("Appointment booked successfully! Confirmation sent.");
         onClose();
         
-        // Reset form
-        setBookingForm({
-            patientName: '',
-            patientPhone: '',
-            patientEmail: '',
-            dentistId: '',
-            slotId: '',
-            reason: 'General Consultation',
-            date: new Date().toISOString().split('T')[0]
-        });
     } catch (err: any) {
         alert(`Booking failed: ${err.message}`);
     } finally {

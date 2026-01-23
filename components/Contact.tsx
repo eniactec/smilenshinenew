@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Loader2, Send } from 'lucide-react';
 import { sendEmail } from '../lib/brevo';
+import { supabase } from '../lib/supabase';
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -21,30 +22,52 @@ export const Contact: React.FC = () => {
     e.preventDefault();
     setLoading(true);
 
-    const subject = `New Website Inquiry: ${formData.service}`;
-    const htmlContent = `
-      <h3>New Contact Request</h3>
-      <p><strong>Name:</strong> ${formData.firstName} ${formData.lastName}</p>
-      <p><strong>Phone:</strong> ${formData.phone}</p>
-      <p><strong>Service Interest:</strong> ${formData.service}</p>
-      <p><strong>Message:</strong></p>
-      <p>${formData.message || 'No message provided.'}</p>
-    `;
+    const fullName = `${formData.firstName} ${formData.lastName}`;
+    const sourcePage = window.location.pathname || '/';
 
-    // Send to Clinic Admin (Simulated)
-    const success = await sendEmail(
-        [{ email: 'info@mysmilenshine.com', name: 'Smile n Shine Admin' }], 
-        subject, 
-        htmlContent
-    );
+    try {
+        // 1. Save to Database
+        const { error: dbError } = await supabase.from('enquiries').insert([{
+            name: fullName,
+            phone: formData.phone,
+            message: `Service Interest: ${formData.service}\n\n${formData.message}`,
+            source_page: sourcePage,
+            status: 'new',
+            user_agent: navigator.userAgent
+        }]);
 
-    setLoading(false);
+        if (dbError) console.error('DB Insert Error:', dbError);
 
-    if (success) {
-        alert('Thank you! Your message has been sent. We will contact you shortly.');
-        setFormData({ firstName: '', lastName: '', phone: '', service: 'General Consultation', message: '' });
-    } else {
+        // 2. Send Email Notification
+        const subject = `New Website Inquiry: ${formData.service}`;
+        const htmlContent = `
+          <h3>New Contact Request</h3>
+          <p><strong>Name:</strong> ${fullName}</p>
+          <p><strong>Phone:</strong> ${formData.phone}</p>
+          <p><strong>Service Interest:</strong> ${formData.service}</p>
+          <p><strong>Source Page:</strong> ${sourcePage}</p>
+          <p><strong>Message:</strong></p>
+          <p>${formData.message || 'No message provided.'}</p>
+        `;
+
+        const emailSuccess = await sendEmail(
+            [{ email: 'info@mysmilenshine.com', name: 'Smile n Shine Admin' }], 
+            subject, 
+            htmlContent
+        );
+
+        if (emailSuccess || !dbError) {
+            alert('Thank you! Your message has been sent. We will contact you shortly.');
+            setFormData({ firstName: '', lastName: '', phone: '', service: 'General Consultation', message: '' });
+        } else {
+            alert('Something went wrong. Please try calling us directly.');
+        }
+
+    } catch (error) {
+        console.error('Submission error:', error);
         alert('Something went wrong. Please try calling us directly.');
+    } finally {
+        setLoading(false);
     }
   };
 

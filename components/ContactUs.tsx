@@ -4,6 +4,7 @@ import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { MapPin, Phone, Mail, Clock, MessageSquare, Loader2, Send } from 'lucide-react';
 import { sendEmail } from '../lib/brevo';
+import { supabase } from '../lib/supabase';
 
 export const ContactUs: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -27,29 +28,52 @@ export const ContactUs: React.FC = () => {
     e.preventDefault();
     setLoading(true);
 
-    const subject = `Detailed Inquiry: ${formData.service}`;
-    const htmlContent = `
-      <h3>New Appointment Request from Contact Page</h3>
-      <p><strong>Name:</strong> ${formData.firstName} ${formData.lastName}</p>
-      <p><strong>Phone:</strong> ${formData.phone}</p>
-      <p><strong>Service Interest:</strong> ${formData.service}</p>
-      <p><strong>Additional Message:</strong></p>
-      <p>${formData.message || 'None'}</p>
-    `;
+    const fullName = `${formData.firstName} ${formData.lastName}`;
+    const sourcePage = '/contact-us'; // Fixed for this page
 
-    const success = await sendEmail(
-        [{ email: 'info@mysmilenshine.com', name: 'Smile n Shine Admin' }], 
-        subject, 
-        htmlContent
-    );
+    try {
+        // 1. Save to Database
+        const { error: dbError } = await supabase.from('enquiries').insert([{
+            name: fullName,
+            phone: formData.phone,
+            email: null, // This form doesn't strictly require email in this version, but logic can handle it
+            message: `Service Interest: ${formData.service}\n\n${formData.message}`,
+            source_page: sourcePage,
+            status: 'new',
+            user_agent: navigator.userAgent
+        }]);
 
-    setLoading(false);
+        if (dbError) console.error('DB Insert Error:', dbError);
 
-    if (success) {
-        alert('Thank you! Your appointment request has been sent. We will contact you shortly to confirm availability.');
-        setFormData({ firstName: '', lastName: '', phone: '', service: 'General Consultation', message: '' });
-    } else {
+        // 2. Send Email
+        const subject = `Detailed Inquiry: ${formData.service}`;
+        const htmlContent = `
+          <h3>New Appointment Request from Contact Page</h3>
+          <p><strong>Name:</strong> ${fullName}</p>
+          <p><strong>Phone:</strong> ${formData.phone}</p>
+          <p><strong>Service Interest:</strong> ${formData.service}</p>
+          <p><strong>Source:</strong> Contact Us Page</p>
+          <p><strong>Additional Message:</strong></p>
+          <p>${formData.message || 'None'}</p>
+        `;
+
+        const emailSuccess = await sendEmail(
+            [{ email: 'info@mysmilenshine.com', name: 'Smile n Shine Admin' }], 
+            subject, 
+            htmlContent
+        );
+
+        if (emailSuccess || !dbError) {
+            alert('Thank you! Your appointment request has been sent. We will contact you shortly to confirm availability.');
+            setFormData({ firstName: '', lastName: '', phone: '', service: 'General Consultation', message: '' });
+        } else {
+            alert('There was an error sending your request. Please call us directly.');
+        }
+    } catch (err) {
+        console.error('Submission error:', err);
         alert('There was an error sending your request. Please call us directly.');
+    } finally {
+        setLoading(false);
     }
   };
 

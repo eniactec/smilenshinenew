@@ -2,8 +2,9 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, Bell, Menu, CalendarDays } from 'lucide-react';
-import { DB_Appointment_Joined, UserRole } from '../types';
+import { DB_Appointment_Joined, DB_Enquiry, UserRole } from '../types';
 import { useDashboard } from '../hooks/useDashboard';
+import { supabase } from '../lib/supabase';
 
 // Sub Components
 import { Sidebar } from './dashboard/Sidebar';
@@ -11,6 +12,7 @@ import { Stats } from './dashboard/Stats';
 import { CalendarWidget } from './dashboard/CalendarWidget';
 import { AppointmentsList } from './dashboard/AppointmentsList';
 import { PatientsList } from './dashboard/PatientsList';
+import { EnquiriesList } from './dashboard/EnquiriesList'; // New Component
 import { SettingsPanel } from './dashboard/SettingsPanel';
 import { BookingModal } from './dashboard/BookingModal';
 import { EditAppointmentModal } from './dashboard/EditAppointmentModal';
@@ -26,6 +28,10 @@ export const Dashboard: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [selectedAppointment, setSelectedAppointment] = useState<DB_Appointment_Joined | null>(null);
+  const [bookingInitialData, setBookingInitialData] = useState<any>(null); // For converting enquiries
+  
+  // State to track which enquiry is currently being converted
+  const [convertingEnquiry, setConvertingEnquiry] = useState<DB_Enquiry | null>(null);
   
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -35,6 +41,7 @@ export const Dashboard: React.FC = () => {
     appointments,
     patients,
     dentists,
+    enquiries, // Added enquiries
     availableSlots,
     isSlotsLoading,
     fetchSlots,
@@ -66,8 +73,37 @@ export const Dashboard: React.FC = () => {
     setIsEditModalOpen(true);
   };
 
+  // Convert Enquiry to Appointment
+  const handleConvertEnquiry = (enquiry: DB_Enquiry) => {
+      setConvertingEnquiry(enquiry);
+      setBookingInitialData({
+          name: enquiry.name,
+          phone: enquiry.phone,
+          email: enquiry.email,
+          reason: 'Consultation from Enquiry'
+      });
+      setIsModalOpen(true);
+  };
+
+  const handleCloseBookingModal = () => {
+      setIsModalOpen(false);
+      setBookingInitialData(null); // Reset
+      setConvertingEnquiry(null);
+  };
+
+  const handleBookAppointment = async (formData: any) => {
+      await bookAppointment(formData);
+      
+      // If we are converting an enquiry, update its status
+      if (convertingEnquiry) {
+          await supabase.from('enquiries').update({ status: 'converted' }).eq('id', convertingEnquiry.id);
+          setConvertingEnquiry(null);
+          await refreshData();
+      }
+  };
+
   return (
-    <div className="flex min-h-screen bg-slate-50 font-sans text-slate-900">
+    <div className="flex h-screen overflow-hidden bg-slate-50 font-sans text-slate-900">
       
       <Sidebar 
         activeTab={activeTab} 
@@ -78,9 +114,9 @@ export const Dashboard: React.FC = () => {
         handleLogout={handleLogout} 
       />
 
-      <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
         {/* Top Header */}
-        <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <header className="bg-white border-b border-slate-200 sticky top-0 z-30 shrink-0">
           <div className="flex items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
             <div className="flex items-center gap-4">
               <button 
@@ -117,8 +153,8 @@ export const Dashboard: React.FC = () => {
         </header>
 
         {/* Dashboard Content */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-            <div className="max-w-6xl mx-auto space-y-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 scroll-smooth">
+            <div className="max-w-6xl mx-auto space-y-6 pb-10">
                 
                 {activeTab === 'overview' && (
                   <div className="space-y-6 animate-fade-in">
@@ -143,6 +179,7 @@ export const Dashboard: React.FC = () => {
                                 searchTerm={searchTerm} 
                                 isLoading={isLoading} 
                                 limit={5} 
+                                defaultFilter="today"
                                 onNewBooking={() => setIsModalOpen(true)}
                                 onEditBooking={handleEditClick}
                                 setActiveTab={setActiveTab}
@@ -164,7 +201,8 @@ export const Dashboard: React.FC = () => {
                           appointments={appointments} 
                           userRole={userRole} 
                           searchTerm={searchTerm} 
-                          isLoading={isLoading} 
+                          isLoading={isLoading}
+                          defaultFilter="today"
                           onNewBooking={() => setIsModalOpen(true)}
                           onEditBooking={handleEditClick}
                        />
@@ -174,6 +212,16 @@ export const Dashboard: React.FC = () => {
                 {activeTab === 'patients' && (
                    <div className="space-y-6 animate-fade-in">
                        <PatientsList patients={patients} userRole={userRole} searchTerm={searchTerm} />
+                   </div>
+                )}
+
+                {activeTab === 'enquiries' && (
+                   <div className="space-y-6 animate-fade-in">
+                       <EnquiriesList 
+                          enquiries={enquiries}
+                          onConvert={handleConvertEnquiry}
+                          refreshData={refreshData}
+                       />
                    </div>
                 )}
 
@@ -195,12 +243,13 @@ export const Dashboard: React.FC = () => {
       {/* Book New Modal */}
       <BookingModal 
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={handleCloseBookingModal}
         dentists={dentists}
-        onBook={bookAppointment}
+        onBook={handleBookAppointment}
         fetchSlots={fetchSlots}
         availableSlots={availableSlots}
         isSlotsLoading={isSlotsLoading}
+        initialData={bookingInitialData}
       />
 
       {/* Edit Appointment Modal */}

@@ -1,6 +1,6 @@
 
-import React, { useState } from 'react';
-import { Loader2, List, Calendar as CalendarIcon, Plus, Phone, MoreVertical, Edit2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Loader2, List, Calendar as CalendarIcon, Plus, Phone, MoreVertical, Edit2, CalendarDays, History } from 'lucide-react';
 import { DB_Appointment_Joined, UserRole } from '../../types';
 import { CalendarWidget } from './CalendarWidget';
 
@@ -10,6 +10,7 @@ interface AppointmentsListProps {
   searchTerm: string;
   isLoading: boolean;
   limit?: number;
+  defaultFilter?: 'all' | 'today' | 'upcoming';
   onNewBooking?: () => void;
   onEditBooking?: (appointment: DB_Appointment_Joined) => void;
   setActiveTab?: (tab: string) => void;
@@ -21,16 +22,38 @@ export const AppointmentsList: React.FC<AppointmentsListProps> = ({
   searchTerm, 
   isLoading, 
   limit, 
+  defaultFilter = 'all',
   onNewBooking,
   onEditBooking,
   setActiveTab
 }) => {
   const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list');
+  const [filter, setFilter] = useState<'all' | 'today' | 'upcoming'>(defaultFilter);
 
-  const filtered = appointments.filter(app => 
-      (app.patients?.name || '').toLowerCase().includes(searchTerm.toLowerCase()) || 
-      (app.dentists?.name || '').toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  useEffect(() => {
+      setFilter(defaultFilter);
+  }, [defaultFilter]);
+
+  const today = new Date().toISOString().split('T')[0];
+
+  const filtered = appointments.filter(app => {
+      // Search Text
+      const matchesSearch = (app.patients?.name || '').toLowerCase().includes(searchTerm.toLowerCase()) || 
+                            (app.dentists?.name || '').toLowerCase().includes(searchTerm.toLowerCase());
+      if (!matchesSearch) return false;
+
+      const appDate = app.availability_slots?.slot_date || '';
+
+      // Tab Filters
+      if (filter === 'today') {
+          return appDate === today;
+      }
+      if (filter === 'upcoming') {
+          return appDate >= today;
+      }
+      return true;
+  });
+
   const displayData = limit ? filtered.slice(0, limit) : filtered;
   
   // Only allow calendar toggle if NOT in limited view (overview)
@@ -55,20 +78,53 @@ export const AppointmentsList: React.FC<AppointmentsListProps> = ({
       );
   }
 
+  // Title Logic
+  const getTitle = () => {
+      if (userRole === 'patient') return 'My Booking Details';
+      if (showCalendar) return 'Monthly Schedule';
+      if (filter === 'today') return "Today's Schedule";
+      if (filter === 'upcoming') return "Upcoming Appointments";
+      return 'All Appointments';
+  };
+
   return (
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[600px]">
           <div className="p-6 border-b border-slate-100 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-slate-50/50">
               <div className="flex flex-col gap-1">
-                  <h3 className="font-bold text-lg text-slate-900">
-                  {userRole === 'patient' ? 'My Booking Details' : (limit ? 'Recent Records' : (showCalendar ? 'Monthly Schedule' : 'Appointments List'))}
-                  </h3>
+                  <h3 className="font-bold text-lg text-slate-900">{getTitle()}</h3>
                   {!limit && userRole !== 'patient' && (
                       <p className="text-xs text-slate-500 font-medium">
                           {showCalendar ? `Viewing ${appointments.length} scheduled items` : `Viewing ${displayData.length} records`}
                       </p>
                   )}
               </div>
-              <div className="flex w-full sm:w-auto gap-3">
+              <div className="flex flex-col sm:flex-row w-full sm:w-auto gap-3">
+                  
+                  {/* Filters - Only show in List Mode */}
+                  {userRole !== 'patient' && !showCalendar && (
+                      <div className="flex bg-slate-100 p-1 rounded-xl">
+                          <button 
+                              onClick={() => setFilter('today')}
+                              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${filter === 'today' ? 'bg-white shadow-sm text-brand-600' : 'text-slate-500 hover:text-slate-700'}`}
+                          >
+                              <CalendarDays size={14} /> Today
+                          </button>
+                          <button 
+                              onClick={() => setFilter('upcoming')}
+                              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${filter === 'upcoming' ? 'bg-white shadow-sm text-brand-600' : 'text-slate-500 hover:text-slate-700'}`}
+                          >
+                              <CalendarIcon size={14} /> Upcoming
+                          </button>
+                          <button 
+                              onClick={() => setFilter('all')}
+                              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${filter === 'all' ? 'bg-white shadow-sm text-brand-600' : 'text-slate-500 hover:text-slate-700'}`}
+                          >
+                              <History size={14} /> All
+                          </button>
+                      </div>
+                  )}
+
+                  {/* View Toggles */}
                   {userRole !== 'patient' && !limit && (
                       <div className="flex bg-slate-100 p-1 rounded-xl">
                           <button 
@@ -162,7 +218,7 @@ export const AppointmentsList: React.FC<AppointmentsListProps> = ({
                               )) : (
                                   <tr>
                                       <td colSpan={userRole === 'patient' ? 4 : 6} className="px-6 py-12 text-center text-slate-500 italic">
-                                          No records found.
+                                          {filter === 'today' ? 'No appointments scheduled for today.' : 'No records found.'}
                                       </td>
                                   </tr>
                               )}
