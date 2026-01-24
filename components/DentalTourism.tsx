@@ -59,13 +59,7 @@ export const DentalTourism: React.FC = () => {
                                         <p className="text-sm text-slate-600">44 Madhya Marg, DLF Phase-II, Gurgaon, Haryana-122002</p>
                                     </div>
                                 </div>
-                                <div className="flex items-start gap-3 p-4 bg-slate-50 rounded-lg border border-slate-100">
-                                    <MapPin className="text-brand-600 shrink-0 mt-1" size={20} />
-                                    <div>
-                                        <h5 className="font-bold text-slate-900">Aravali Clinic</h5>
-                                        <p className="text-sm text-slate-600">4408, DLF City-4, Gurgaon</p>
-                                    </div>
-                                </div>
+                                
                             </div>
                         </div>
                     </div>
