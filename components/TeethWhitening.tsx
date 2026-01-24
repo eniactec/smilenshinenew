@@ -63,7 +63,7 @@ export const TeethWhitening: React.FC = () => {
                     <div className="relative">
                         <div className="absolute inset-0 bg-cyan-100 rounded-2xl transform rotate-3 opacity-50"></div>
                         <img 
-                            src="https://images.unsplash.com/photo-1670250492416-570b5b7343b1?auto=format&fit=crop&q=80&w=1000" 
+                            src="https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/site-assets/zoomteeth.jpg" 
                             alt="Bright Smile" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500"
                         />

@@ -63,7 +63,7 @@ export const DentalXRays: React.FC = () => {
                         <div className="absolute inset-0 bg-indigo-100 rounded-2xl transform rotate-3 opacity-50"></div>
                         <div className="relative rounded-2xl shadow-xl w-full h-80 bg-slate-800 flex items-center justify-center text-slate-400 overflow-hidden">
                              {/* Placeholder for X-Ray Visual */}
-                             <img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&q=80&w=1000" alt="Dental X-Ray" className="w-full h-full object-cover opacity-80" />
+                             <img src="https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/site-assets/dentalxray.jpg" alt="Dental X-Ray" className="w-full h-full object-cover opacity-80" />
                         </div>
                     </div>
                 </div>
