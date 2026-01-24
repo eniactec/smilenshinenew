@@ -83,7 +83,7 @@ export const DOCTOR: DoctorProfile = {
   name: 'Dr. Rajat Sethi',
   role: 'Principal Dentist & Implantologist',
   credentials: ['B.D.S.', 'FAGE', 'PGC (Implantology)'],
-  image: 'https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/staff-photos/1769000394387_zugrdzngia.jpeg',
+  image: 'https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/site-assets/25yrs.jpeg',
   bio: 'With over 20 years of experience, Dr. Sethi leads Smile \'n\' Shine with a commitment to excellence. Establish in 2003, the clinic has been awarded "Best Dental Clinic in Gurgaon" multiple times (2013, 2014, 2017).'
 };
 

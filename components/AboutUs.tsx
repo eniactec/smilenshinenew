@@ -72,7 +72,7 @@ export const AboutUs: React.FC = () => {
                         <div className="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 mb-4">
                             <Users size={24} />
                         </div>
-                        <h3 className="text-3xl font-bold text-slate-900 mb-1">10,000+</h3>
+                        <h3 className="text-3xl font-bold text-slate-900 mb-1">50,000+</h3>
                         <p className="text-slate-600 font-medium">Happy Patients</p>
                     </div>
                     <div className="bg-white p-8 rounded-2xl shadow-xl border border-slate-100 flex flex-col items-center text-center">

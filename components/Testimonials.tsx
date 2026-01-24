@@ -11,7 +11,7 @@ export const Testimonials: React.FC = () => {
         <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
           <div className="max-w-2xl">
             <h2 className="text-brand-600 font-bold uppercase tracking-wide text-sm mb-2">Patient Success Stories</h2>
-            <h3 className="text-3xl font-bold text-slate-900 mb-4">Trusted by 10,000+ Happy Smiles</h3>
+            <h3 className="text-3xl font-bold text-slate-900 mb-4">Trusted by 50,000+ Happy Smiles</h3>
             <p className="text-slate-600">
               We take pride in our patient satisfaction. Here is what our patients have to say about their experience at Smile 'n' Shine.
             </p>
