@@ -36,11 +36,14 @@ export const Orthodontics: React.FC = () => {
   };
 
   const GALLERY = [
-    { url: "https://images.unsplash.com/photo-1588776813186-600296d51f95?auto=format&fit=crop&q=80&w=1200", title: "Invisible Aligners", subtitle: "Discreet Treatment" },
-    { url: "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&q=80&w=1200", title: "Metal Braces", subtitle: "Traditional & Effective" },
-    { url: "https://images.unsplash.com/photo-1595956553066-fe24a8c33395?auto=format&fit=crop&q=80&w=1200", title: "Ceramic Braces", subtitle: "Aesthetic Option" },
-    { url: "https://images.unsplash.com/photo-1609607847926-da4702f01fef?auto=format&fit=crop&q=80&w=1200", title: "Smile Correction", subtitle: "Gap Closure" },
-    { url: "https://plus.unsplash.com/premium_photo-1661775756810-82dbd209fc95?auto=format&fit=crop&q=80&w=1200", title: "Teen Orthodontics", subtitle: "Early Intervention" }
+    { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/1.jpeg"},
+    { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/2.jpeg"},
+    { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/3.jpeg"},
+    { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/4.jpeg"},
+    { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/5.jpeg"},
+    { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/6.jpeg"},
+
+    { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/7.jpeg"}
   ];
 
   const navigateLightbox = (direction: 'prev' | 'next') => {
@@ -104,7 +107,7 @@ export const Orthodontics: React.FC = () => {
                     <div className="relative">
                         <div className="absolute inset-0 bg-purple-100 rounded-2xl transform rotate-3 opacity-50"></div>
                         <img 
-                            src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=1000" 
+                            src="https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/8.jpeg" 
                             alt="Orthodontic Treatment" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
                         />
