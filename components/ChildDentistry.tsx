@@ -45,7 +45,7 @@ export const ChildDentistry: React.FC = () => {
                     <div className="relative order-2 lg:order-1">
                         <div className="absolute inset-0 bg-brand-100 rounded-2xl transform -rotate-3"></div>
                         <img 
-                            src="https://images.unsplash.com/photo-1758205307836-0829c799890b?auto=format&fit=crop&q=80&w=1000" 
+                            src="https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/clinic/1.jpeg" 
                             alt="Happy Child at Dentist" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
                         />

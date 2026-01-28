@@ -80,7 +80,7 @@ export const CrownsBridges: React.FC = () => {
                     <div className="relative">
                         <div className="absolute inset-0 bg-amber-200 rounded-2xl transform rotate-3 opacity-30"></div>
                         <img 
-                            src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=1000" 
+                            src="https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/clinic/3.jpeg" 
                             alt="Dental Crowns" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
                         />

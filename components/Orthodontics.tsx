@@ -36,8 +36,7 @@ export const Orthodontics: React.FC = () => {
   };
 
   const GALLERY = [
-    { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/1.jpeg"},
-    { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/2.jpeg"},
+ 
     { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/3.jpeg"},
     { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/4.jpeg"},
     { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/5.jpeg"},
