@@ -61,7 +61,7 @@ export const Dentures: React.FC = () => {
                     <div className="relative">
                         <div className="absolute inset-0 bg-orange-100 rounded-2xl transform rotate-3 opacity-50"></div>
                         <img 
-                            src="https://images.unsplash.com/photo-1562330743-fbc6ef07ca78?auto=format&fit=crop&q=80&w=1000" 
+                            src="https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/site-assets/vid.mp40" 
                             alt="Dentures" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
                         />

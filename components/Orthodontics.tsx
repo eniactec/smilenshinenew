@@ -36,13 +36,31 @@ export const Orthodontics: React.FC = () => {
   };
 
   const GALLERY = [
- 
-    { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/3.jpeg"},
-    { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/4.jpeg"},
-    { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/5.jpeg"},
-    { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/6.jpeg"},
-
-    { url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/7.jpeg"}
+    { 
+      url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/3.jpeg",
+      title: "Metal Braces",
+      subtitle: "Traditional Orthodontics"
+    },
+    { 
+      url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/4.jpeg",
+      title: "Ceramic Braces",
+      subtitle: "Aesthetic Alignment"
+    },
+    { 
+      url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/5.jpeg",
+      title: "Lingual Braces",
+      subtitle: "Invisible Solution"
+    },
+    { 
+      url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/6.jpeg",
+      title: "Clear Aligners",
+      subtitle: "Comfortable & Removable"
+    },
+    { 
+      url: "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/ortho/7.jpeg",
+      title: "Smile Correction",
+      subtitle: "Transformation Journey"
+    }
   ];
 
   const navigateLightbox = (direction: 'prev' | 'next') => {
