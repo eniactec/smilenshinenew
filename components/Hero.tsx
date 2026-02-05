@@ -31,15 +31,12 @@ export const Hero: React.FC = () => {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <div className="flex flex-wrap gap-4 mb-8 items-center">
+          <div className="flex flex-wrap gap-4 mb-8 items-center justify-center">
             <span className="inline-flex items-center px-6 py-3 rounded-full text-lg font-bold bg-brand-600/90 text-white border-2 border-brand-400/50 backdrop-blur-md shadow-xl transform hover:scale-105 transition-transform">
               <ShieldCheck size={24} className="mr-3" />
               NABH Accredited
             </span>
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/80 text-white border border-blue-400/30 backdrop-blur-md shadow-sm">
-              <Award size={14} className="mr-1.5" />
-              ISO 9001:2008 Certified
-            </span>
+            
           </div>
           
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-xl">
