@@ -1,10 +1,13 @@
-import React, { useEffect } from 'react';
+
+import React, { useEffect, useState } from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { Link } from 'react-router-dom';
-import { Smile, Layers, ShieldCheck, Phone, ArrowRight, Component, Maximize, Zap, CheckCircle2 } from 'lucide-react';
+import { Smile, Layers, ShieldCheck, Phone, ArrowRight, Component, Maximize, Zap, CheckCircle2, Play, X } from 'lucide-react';
 
 export const Dentures: React.FC = () => {
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -58,13 +61,25 @@ export const Dentures: React.FC = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="relative">
-                        <div className="absolute inset-0 bg-orange-100 rounded-2xl transform rotate-3 opacity-50"></div>
-                        <img 
-                            src="https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/site-assets/vid.mp40" 
-                            alt="Dentures" 
-                            className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
-                        />
+                    
+                    {/* Video Thumbnail Section */}
+                    <div className="relative group cursor-pointer" onClick={() => setIsVideoOpen(true)}>
+                        <div className="absolute inset-0 bg-orange-100 rounded-2xl transform rotate-3 opacity-50 transition-transform group-hover:rotate-6"></div>
+                        <div className="relative rounded-2xl shadow-xl overflow-hidden border border-slate-100">
+                            <img 
+                                src="https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/site-assets/video%20thumbnail.png" 
+                                alt="Dentures Explained" 
+                                className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                            />
+                            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                                <div className="w-16 h-16 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center text-white border-2 border-white shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                    <Play size={32} fill="currentColor" className="ml-1" />
+                                </div>
+                            </div>
+                            <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-full font-bold">
+                                Watch Video
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -194,6 +209,35 @@ export const Dentures: React.FC = () => {
 
       </main>
       <Footer />
+
+      {/* Video Lightbox */}
+      {isVideoOpen && (
+        <div 
+            className="fixed inset-0 z-[60] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200"
+            onClick={() => setIsVideoOpen(false)}
+        >
+            <button 
+                onClick={(e) => { e.stopPropagation(); setIsVideoOpen(false); }}
+                className="absolute top-4 right-4 text-white/70 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors z-[70]"
+            >
+                <X size={32} />
+            </button>
+            
+            <div 
+                className="w-full max-w-5xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl relative"
+                onClick={(e) => e.stopPropagation()}
+            >
+                <video 
+                    src="https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/site-assets/vid.mp4" 
+                    controls 
+                    autoPlay 
+                    className="w-full h-full object-contain"
+                >
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -1,12 +1,13 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { Link } from 'react-router-dom';
-import { Crown, Layers, ShieldCheck, Phone, ArrowRight, Play, X, CheckCircle2 } from 'lucide-react';
+import { Crown, Layers, ShieldCheck, Phone, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { usePageContent } from '../hooks/usePageContent';
 
 export const CrownsBridges: React.FC = () => {
-  const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const { content } = usePageContent('crowns-bridges');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -72,7 +73,7 @@ export const CrownsBridges: React.FC = () => {
                     <div className="relative">
                         <div className="absolute inset-0 bg-amber-100 rounded-2xl transform rotate-3 opacity-50"></div>
                         <img 
-                            src="https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/clinic/3.jpeg" 
+                            src={content['crown_image'] || "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/clinic/3.jpeg"} 
                             alt="Dental Crown" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
                         />
@@ -81,27 +82,19 @@ export const CrownsBridges: React.FC = () => {
             </div>
         </section>
 
-        {/* Dental Bridges Section (With Video) */}
+        {/* Dental Bridges Section (Static Image) */}
         <section className="py-20 bg-slate-50 border-y border-slate-100">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                    <div className="order-2 lg:order-1 relative group cursor-pointer" onClick={() => setIsVideoOpen(true)}>
-                        <div className="absolute inset-0 bg-slate-900 rounded-2xl transform -rotate-2 opacity-10 group-hover:rotate-0 transition-transform duration-300"></div>
-                        {/* Thumbnail */}
-                        <div className="relative rounded-2xl shadow-xl overflow-hidden aspect-video bg-black">
+                    <div className="order-2 lg:order-1 relative">
+                        <div className="absolute inset-0 bg-slate-900 rounded-2xl transform -rotate-2 opacity-10"></div>
+                        {/* Image */}
+                        <div className="relative rounded-2xl shadow-xl overflow-hidden">
                             <img 
-                                src="https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/site-assets/video%20thumbnail.png" 
-                                alt="Bridge Video Thumbnail" 
-                                className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700"
+                                src={content['bridge_image'] || "https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/site-assets/dental%20bridges.jpeg"} 
+                                alt="Dental Bridges" 
+                                className="w-full h-full object-cover"
                             />
-                            <div className="absolute inset-0 flex items-center justify-center">
-                                <div className="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/50 group-hover:scale-110 transition-transform duration-300 shadow-2xl">
-                                    <Play size={32} className="text-white fill-white ml-1" />
-                                </div>
-                            </div>
-                            <div className="absolute bottom-4 left-4 bg-black/60 text-white text-xs px-3 py-1 rounded-full font-bold backdrop-blur-sm">
-                                Click to Know More
-                            </div>
                         </div>
                     </div>
                     <div className="order-1 lg:order-2">
@@ -151,28 +144,6 @@ export const CrownsBridges: React.FC = () => {
 
       </main>
       <Footer />
-
-      {/* Video Modal */}
-      {isVideoOpen && (
-        <div className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-300">
-            <button 
-                onClick={() => setIsVideoOpen(false)}
-                className="absolute top-6 right-6 text-white/70 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors z-[70]"
-            >
-                <X size={32} />
-            </button>
-            <div className="w-full max-w-5xl aspect-video rounded-2xl overflow-hidden shadow-2xl bg-black relative">
-                <video 
-                    src="https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/site-assets/vid.mp4" 
-                    controls 
-                    autoPlay 
-                    className="w-full h-full"
-                >
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-        </div>
-      )}
     </div>
   );
 };

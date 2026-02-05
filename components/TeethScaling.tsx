@@ -1,10 +1,14 @@
+
 import React, { useEffect } from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { Link } from 'react-router-dom';
-import { Sparkles, ShieldCheck, Clock, Activity, AlertCircle, Phone, ArrowRight, Zap, CheckCircle2 } from 'lucide-react';
+import { Sparkles, ShieldCheck, Clock, Activity, AlertCircle, Phone, CheckCircle2, Zap } from 'lucide-react';
+import { usePageContent } from '../hooks/usePageContent';
 
 export const TeethScaling: React.FC = () => {
+  const { content } = usePageContent('teeth-scaling');
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -15,7 +19,7 @@ export const TeethScaling: React.FC = () => {
       <main className="flex-grow">
         {/* Hero Section */}
         <section className="bg-slate-900 pt-32 pb-24 px-4 sm:px-6 lg:px-8 text-center relative overflow-hidden">
-             <div className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-emerald-500 rounded-full opacity-10 blur-3xl"></div>
+             <div className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-emerald-500 rounded-full opacity-20 blur-3xl"></div>
              <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-brand-400 rounded-full opacity-20 blur-3xl"></div>
              
              <div className="relative z-10 max-w-4xl mx-auto">
@@ -61,7 +65,7 @@ export const TeethScaling: React.FC = () => {
                     <div className="relative">
                         <div className="absolute inset-0 bg-emerald-100 rounded-2xl transform rotate-3 opacity-50"></div>
                         <img 
-                            src="https://images.unsplash.com/photo-1626736985932-c0df2ae07a2e?auto=format&fit=crop&q=80&w=1000" 
+                            src={content['intro_image'] || "https://images.unsplash.com/photo-1626736985932-c0df2ae07a2e?auto=format&fit=crop&q=80&w=1000"} 
                             alt="Dental Scaling Procedure" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
                         />
@@ -183,7 +187,7 @@ export const TeethScaling: React.FC = () => {
                     Don't let hidden tartar damage your smile. Schedule your scaling appointment today.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Link to="/contact-us" className="inline-flex items-center justify-center px-8 py-4 bg-brand-600 text-white rounded-xl font-bold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-500/20">
+                    <Link to="/contact-us" className="inline-flex items-center justify-center px-8 py-4 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition-colors shadow-lg shadow-emerald-500/20">
                         <Phone size={20} className="mr-2" /> Book Appointment
                     </Link>
                     <Link to="/services" className="inline-flex items-center justify-center px-8 py-4 bg-white text-slate-700 rounded-xl font-bold hover:bg-slate-50 transition-colors border border-slate-200">

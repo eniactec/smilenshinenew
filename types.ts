@@ -111,3 +111,11 @@ export interface SiteSettings {
   show_site_identity: boolean;
   show_branding_assets: boolean;
 }
+
+export interface DB_ServiceContent {
+  id: number;
+  page_slug: string;
+  section_key: string;
+  image_url: string;
+  label: string;
+}

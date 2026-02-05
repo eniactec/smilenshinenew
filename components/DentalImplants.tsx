@@ -1,10 +1,14 @@
+
 import React, { useEffect } from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, ArrowRight, Phone, ShieldCheck, Smile, Zap, Activity } from 'lucide-react';
+import { usePageContent } from '../hooks/usePageContent';
 
 export const DentalImplants: React.FC = () => {
+  const { content } = usePageContent('dental-implants');
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -58,7 +62,7 @@ export const DentalImplants: React.FC = () => {
                     <div className="relative">
                         <div className="absolute inset-0 bg-brand-600 rounded-2xl transform rotate-3 opacity-10"></div>
                         <img 
-                            src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&q=80&w=1000" 
+                            src={content['intro_image'] || "https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&q=80&w=1000"} 
                             alt="Dental Implant Model" 
                             className="relative rounded-2xl shadow-xl w-full h-auto object-cover"
                         />

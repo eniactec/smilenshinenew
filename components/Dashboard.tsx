@@ -12,8 +12,9 @@ import { Stats } from './dashboard/Stats';
 import { CalendarWidget } from './dashboard/CalendarWidget';
 import { AppointmentsList } from './dashboard/AppointmentsList';
 import { PatientsList } from './dashboard/PatientsList';
-import { EnquiriesList } from './dashboard/EnquiriesList'; // New Component
+import { EnquiriesList } from './dashboard/EnquiriesList';
 import { SettingsPanel } from './dashboard/SettingsPanel';
+import { ContentManager } from './dashboard/ContentManager';
 import { BookingModal } from './dashboard/BookingModal';
 import { EditAppointmentModal } from './dashboard/EditAppointmentModal';
 import { DoctorProfileSettings } from './dashboard/DoctorProfileSettings';
@@ -41,7 +42,7 @@ export const Dashboard: React.FC = () => {
     appointments,
     patients,
     dentists,
-    enquiries, // Added enquiries
+    enquiries, 
     availableSlots,
     isSlotsLoading,
     fetchSlots,
@@ -126,7 +127,7 @@ export const Dashboard: React.FC = () => {
                 <Menu size={24} />
               </button>
               <h2 className="text-lg font-bold text-slate-800 capitalize flex items-center gap-2">
-                 {activeTab === 'settings' ? 'Platform Settings' : (activeTab === 'profile' ? 'My Profile' : activeTab)}
+                 {activeTab === 'content' ? 'Site Content' : (activeTab === 'settings' ? 'Platform Settings' : (activeTab === 'profile' ? 'My Profile' : activeTab))}
               </h2>
             </div>
             
@@ -222,6 +223,12 @@ export const Dashboard: React.FC = () => {
                           onConvert={handleConvertEnquiry}
                           refreshData={refreshData}
                        />
+                   </div>
+                )}
+
+                {activeTab === 'content' && (
+                   <div className="space-y-6 animate-fade-in">
+                       <ContentManager />
                    </div>
                 )}
 
