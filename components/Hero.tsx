@@ -14,11 +14,11 @@ export const Hero: React.FC = () => {
           muted 
           loop 
           playsInline
-          poster="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=2000"
+          poster=""
           className="absolute inset-0 w-full h-full object-cover"
         >
           {/* Using a high-quality royalty-free dental stock video for demonstration */}
-          <source src="https://videos.pexels.com/video-files/3844621/3844621-uhd_3840_2160_25fps.mp4" type="video/mp4" />
+          <source src="" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         
