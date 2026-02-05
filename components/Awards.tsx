@@ -1,9 +1,11 @@
+
 import React from 'react';
 import { Trophy, ShieldCheck, Award, Medal, Star } from 'lucide-react';
+import { Gallery } from './Gallery';
 
 export const Awards: React.FC = () => {
   return (
-    <section className="py-20 bg-white border-y border-slate-100">
+    <section className="py-20 bg-white border-t border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -44,6 +46,9 @@ export const Awards: React.FC = () => {
                 </div>
             </div>
         </div>
+
+        {/* Gallery Strip */}
+        <Gallery />
 
         {/* Awards Grid */}
         <div className="bg-slate-50 rounded-3xl p-8 md:p-12">

@@ -15,6 +15,7 @@ import { PatientsList } from './dashboard/PatientsList';
 import { EnquiriesList } from './dashboard/EnquiriesList';
 import { SettingsPanel } from './dashboard/SettingsPanel';
 import { ContentManager } from './dashboard/ContentManager';
+import { GalleryManager } from './dashboard/GalleryManager';
 import { BookingModal } from './dashboard/BookingModal';
 import { EditAppointmentModal } from './dashboard/EditAppointmentModal';
 import { DoctorProfileSettings } from './dashboard/DoctorProfileSettings';
@@ -127,7 +128,7 @@ export const Dashboard: React.FC = () => {
                 <Menu size={24} />
               </button>
               <h2 className="text-lg font-bold text-slate-800 capitalize flex items-center gap-2">
-                 {activeTab === 'content' ? 'Site Content' : (activeTab === 'settings' ? 'Platform Settings' : (activeTab === 'profile' ? 'My Profile' : activeTab))}
+                 {activeTab === 'content' ? 'Site Content' : (activeTab === 'gallery' ? 'Gallery Manager' : (activeTab === 'settings' ? 'Platform Settings' : (activeTab === 'profile' ? 'My Profile' : activeTab)))}
               </h2>
             </div>
             
@@ -223,6 +224,12 @@ export const Dashboard: React.FC = () => {
                           onConvert={handleConvertEnquiry}
                           refreshData={refreshData}
                        />
+                   </div>
+                )}
+
+                {activeTab === 'gallery' && (
+                   <div className="space-y-6 animate-fade-in">
+                       <GalleryManager />
                    </div>
                 )}
 

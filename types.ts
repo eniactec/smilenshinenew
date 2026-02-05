@@ -119,3 +119,11 @@ export interface DB_ServiceContent {
   image_url: string;
   label: string;
 }
+
+export interface DB_GalleryImage {
+  id: number;
+  image_url: string;
+  caption: string;
+  sort_order: number;
+  created_at: string;
+}
