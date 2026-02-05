@@ -173,7 +173,7 @@ export const Dentures: React.FC = () => {
                     <div className="relative h-full min-h-[400px]">
                         <div className="absolute inset-0 bg-slate-100 rounded-2xl overflow-hidden">
                              <img 
-                                src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&q=80&w=1000" 
+                                src="https://ojxtsjmowvocewzwglbl.supabase.co/storage/v1/object/public/images/services/dentures/materials_image_1770288677283.jpeg" 
                                 alt="Denture Materials" 
                                 className="w-full h-full object-cover"
                              />
