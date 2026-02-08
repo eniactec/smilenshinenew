@@ -19,6 +19,7 @@ export const About: React.FC = () => {
               className="relative z-10 w-full rounded-2xl shadow-xl object-cover h-[500px]"
             />
             
+            {/* Content *
             <div className="absolute bottom-8 left-8 z-20 bg-white p-6 rounded-xl shadow-lg max-w-xs border border-slate-100">
                 <div className="flex items-center gap-3 mb-2">
                     <Award className="text-yellow-500" size={24} />
@@ -28,6 +29,7 @@ export const About: React.FC = () => {
                     Awarded by Quality Council of India & Global Healthcare Awards (2013, 2014, 2017).
                 </p>
             </div>
+            {/* Content */}
           </div>
 
           {/* Content */}
