@@ -24,7 +24,8 @@ export const ContentManager: React.FC = () => {
     { slug: 'dentures', name: 'Dentures' },
     { slug: 'gum-surgeries', name: 'Gum Surgeries' },
     { slug: 'laminates-veneers', name: 'Laminates & Veneers' },
-    { slug: 'preventive-care', name: 'Preventive Care' }
+    { slug: 'preventive-care', name: 'Preventive Care' },
+    { slug: 'laser-dentistry', name: 'Dental Laser' }
   ];
 
   useEffect(() => {
@@ -71,6 +72,31 @@ export const ContentManager: React.FC = () => {
     }
   };
 
+  const initializeDefaultContent = async () => {
+    setLoading(true);
+    try {
+        const defaultSections = [
+            { key: 'main_laser_image', label: 'Main Laser Procedure' },
+            { key: 'detail_laser_image', label: 'Laser Detail Overlay' }
+        ];
+
+        for (const section of defaultSections) {
+             await supabase.from('service_content').upsert({
+                page_slug: selectedPage,
+                section_key: section.key,
+                label: section.label,
+                image_url: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=1000'
+             }, { onConflict: 'page_slug,section_key' });
+        }
+        await fetchContent();
+        alert('Content initialized with defaults!');
+    } catch (err: any) {
+        alert('Init failed: ' + err.message);
+    } finally {
+        setLoading(false);
+    }
+  };
+
   return (
     <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[600px]">
       <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex justify-between items-center">
@@ -93,7 +119,15 @@ export const ContentManager: React.FC = () => {
           {loading ? (
               <div className="flex justify-center py-20"><Loader2 className="animate-spin text-slate-400" size={32} /></div>
           ) : content.length === 0 ? (
-              <div className="text-center py-20 text-slate-400 italic">No editable content found for this page.</div>
+              <div className="text-center py-20">
+                  <div className="text-slate-400 italic mb-6">No editable content found for this page.</div>
+                  <button 
+                    onClick={initializeDefaultContent}
+                    className="px-6 py-2 bg-brand-600 text-white rounded-xl font-bold hover:bg-brand-700 transition-colors shadow-lg"
+                  >
+                      Initialize Default Content
+                  </button>
+              </div>
           ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {content.map(item => (

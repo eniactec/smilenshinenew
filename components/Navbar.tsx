@@ -22,7 +22,8 @@ export const Navbar: React.FC = () => {
   // Helper function to get link path based on service title
   const getServiceLink = (title: string) => {
     switch(title) {
-        case 'Laser Dental & Teeth Whitening': return '/laser-dentistry';
+        case 'Dental Laser & Teeth Whitening': return '/laser-dentistry';
+        case 'Dental Laser': return '/laser-dentistry';
         case 'Laser Dentistry': return '/laser-dentistry';
         case 'Dental Implants': return '/dental-implants';
         case 'Child Dentistry': return '/child-dentistry';
@@ -153,7 +154,7 @@ export const Navbar: React.FC = () => {
               }
 
               // Use Link for internal pages
-              if (['About Us', 'Dental Tourism', 'Contact Us', 'Infection Control', 'Laser Dental'].includes(item.label)) {
+              if (['About Us', 'Dental Tourism', 'Contact Us', 'Infection Control', 'Dental Laser'].includes(item.label)) {
                   return (
                     <Link
                         key={item.label}
@@ -260,7 +261,7 @@ export const Navbar: React.FC = () => {
                    );
                }
                
-               if (['About Us', 'Dental Tourism', 'Contact Us', 'Infection Control', 'Laser Dental'].includes(item.label)) {
+               if (['About Us', 'Dental Tourism', 'Contact Us', 'Infection Control', 'Dental Laser'].includes(item.label)) {
                    return (
                        <Link
                             key={item.label}

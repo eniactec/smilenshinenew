@@ -7,14 +7,14 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'About Us', href: '/about-us' },
   { label: 'Dental Tourism', href: '/dental-tourism' },
   { label: 'Infection Control', href: '/infection-control' },
-  { label: 'Laser Dental', href: '/laser-dentistry' },
+  { label: 'Dental Laser', href: '/laser-dentistry' },
   { label: 'Treatments', href: '/#services' },
   { label: 'Contact Us', href: '/contact-us' },
 ];
 
 export const SERVICES: ServiceItem[] = [
   {
-    title: 'Laser Dental & Teeth Whitening',
+    title: 'Dental Laser & Teeth Whitening',
     description: 'Advanced, painless, and precise dental care for gum treatment, whitening, and more.',
     icon: Zap
   },

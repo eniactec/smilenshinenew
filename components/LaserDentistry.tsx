@@ -3,183 +3,190 @@ import React, { useEffect } from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, ArrowRight, Phone, Zap, ShieldCheck, Activity, Sparkles, Smile } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Phone, Zap, ShieldCheck, Activity, Sparkles, Smile, Award, Loader2 } from 'lucide-react';
+import { usePageContent } from '../hooks/usePageContent';
 
 export const LaserDentistry: React.FC = () => {
+  const { content, loading } = usePageContent('laser-dentistry');
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   const benefits = [
-    { title: "Minimal / No Pain", desc: "Advanced laser technology ensures a much more comfortable experience compared to traditional methods." },
-    { title: "No Bleeding, No Stitches", desc: "Lasers promote blood clotting and minimize tissue trauma, often eliminating the need for sutures." },
-    { title: "Faster Healing", desc: "The sterilized environment and precision of the laser lead to significantly quicker recovery times." },
-    { title: "High Precision", desc: "Lasers allow our specialists to target only the affected area, preserving healthy tissue." },
-    { title: "Safer, Sterilized Treatment", desc: "The high-energy beam sterilizes the area as it works, reducing the risk of bacterial infection." }
+    { title: "Minimal / No Pain", desc: "Advanced laser technology ensures a much more comfortable experience compared to traditional methods.", icon: Smile },
+    { title: "No Bleeding, No Stitches", icon: ShieldCheck },
+    { title: "Faster Healing", icon: Activity },
+    { title: "High Precision", icon: Zap },
+    { title: "Safer, Sterilized Treatment", icon: ShieldCheck }
   ];
 
   const treatments = [
-    { title: "Gum Treatment (No Surgery)", desc: "Treat periodontal disease effectively without the need for invasive surgical procedures.", icon: Activity },
-    { title: "Laser Teeth Whitening", desc: "Achieve a brighter, whiter smile in a fraction of the time with minimal clinical sensitivity.", icon: Sparkles },
-    { title: "Ulcer Relief", desc: "Instant relief from painful mouth ulcers and cold sores with quick laser healing.", icon: ShieldCheck },
-    { title: "Smile Design / Gum Contouring", desc: "Reshape your gum line for a more aesthetic and balanced smile.", icon: Smile },
-    { title: "Root Canal Disinfection", desc: "Advanced laser sterilization for superior cleaning of root canals.", icon: Zap }
+    { title: "Gum Treatment (No Surgery)" },
+    { title: "Teeth Whitening" },
+    { title: "Ulcer Relief" },
+    { title: "Smile Design / Gum Contouring" },
+    { title: "Root Canal Disinfection" }
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-[#f0f7ff]">
       <Navbar />
-      <main className="flex-grow">
-        {/* Hero Section */}
-        <section className="bg-slate-900 pt-32 pb-24 px-4 sm:px-6 lg:px-8 text-center relative overflow-hidden">
-             <div className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-brand-600 rounded-full opacity-20 blur-3xl"></div>
-             <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-blue-600 rounded-full opacity-20 blur-3xl"></div>
-             
-             <div className="relative z-10 max-w-4xl mx-auto">
-                 <span className="inline-block py-1 px-3 rounded-full bg-brand-500/20 border border-brand-500/30 text-brand-300 text-sm font-semibold mb-6">
-                    Cutting-Edge Precision
-                 </span>
-                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 tracking-tight leading-tight uppercase">
-                     Laser Dental <br/> & Teeth Whitening
-                 </h1>
-                 <p className="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
-                    At Smile 'n' Shine Dental Care Centre, we provide the future of dental care with NABH accredited laser technology since 2003.
-                 </p>
-                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="#contact" className="inline-flex items-center justify-center px-8 py-3.5 bg-brand-600 text-white rounded-xl font-bold hover:bg-brand-700 transition-colors shadow-lg hover:shadow-brand-500/30">
-                        Book Laser Consultation
-                    </a>
-                 </div>
-             </div>
-        </section>
+      <main className="flex-grow pt-24 pb-12">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Poster Layout */}
+            <div className="bg-white rounded-[2rem] shadow-2xl overflow-hidden border border-brand-100 flex flex-col">
+                
+                {/* Header with Logo and NABH */}
+                <div className="p-8 flex justify-between items-center bg-white border-b border-slate-100">
+                    <div className="flex items-center gap-4">
+                        <div className="w-16 h-16 sm:w-20 sm:h-20 bg-brand-600 rounded-full flex items-center justify-center p-1 shadow-lg">
+                            {/* Replicating the NABH/Logo style with a div since I don't have the exact logo SVG */}
+                            <div className="w-full h-full bg-white rounded-full flex items-center justify-center overflow-hidden border-2 border-brand-500">
+                                <span className="text-brand-700 font-black text-xs text-center leading-[0.8rem]">NABH<br/><span className="text-[0.5rem] font-bold">ACCREDITED</span></span>
+                            </div>
+                        </div>
+                        <div className="flex flex-col">
+                            <h2 className="text-2xl sm:text-3xl font-black text-[#0c2a63] uppercase tracking-tight leading-none">Smile 'n' Shine</h2>
+                            <p className="text-sm sm:text-base font-bold text-brand-600 tracking-[0.2em] uppercase">Dental Care Centre</p>
+                        </div>
+                    </div>
+                </div>
 
-        {/* Benefits Section */}
-        <section className="py-20 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                    <div className="relative">
-                        <div className="absolute -inset-4 bg-brand-100 rounded-2xl transform -rotate-2"></div>
-                        <div className="relative rounded-2xl shadow-2xl overflow-hidden border-4 border-white bg-white">
-                            <img 
-                                src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=1000" 
-                                alt="Modern Laser Dental Treatment" 
-                                className="w-full h-auto object-cover"
-                            />
-                            <div className="p-8 bg-gradient-to-br from-brand-600 to-brand-800 text-white">
-                                <h4 className="text-2xl font-bold mb-4">Advanced Laser Care</h4>
-                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                                    <li className="flex items-center gap-2"><CheckCircle2 size={16} /> Minimal / No Pain</li>
-                                    <li className="flex items-center gap-2"><CheckCircle2 size={16} /> High Precision</li>
-                                    <li className="flex items-center gap-2"><CheckCircle2 size={16} /> No Bleeding, No Stitches</li>
-                                    <li className="flex items-center gap-2"><CheckCircle2 size={16} /> Faster Healing</li>
+                {/* Main Hero Area */}
+                <div className="relative bg-gradient-to-r from-[#1a3a7a] to-[#2659ce] py-16 px-8 text-center overflow-hidden">
+                    {/* Decorative Background Elements */}
+                    <div className="absolute top-0 left-0 w-full h-full opacity-10">
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border-[40px] border-white rounded-full"></div>
+                    </div>
+                    
+                    <div className="relative z-10">
+                        <h1 className="text-6xl sm:text-8xl font-black text-white mb-4 tracking-tighter uppercase italic leading-none drop-shadow-2xl">
+                            Dental Laser
+                        </h1>
+                        <div className="flex items-center justify-center gap-4 text-white/90 text-xl sm:text-2xl font-bold italic">
+                            <div className="h-[2px] w-12 bg-white/50"></div>
+                            <span>Advanced • Painless • Precise Dental Care</span>
+                            <div className="h-[2px] w-12 bg-white/50"></div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Body Content */}
+                <div className="p-8 lg:p-12">
+                    <div className="text-center mb-12">
+                        <p className="text-[#0c2a63] text-xl font-bold mb-2">At Smile 'n' Shine Dental Care Centre, Gurgaon</p>
+                        <h3 className="text-brand-600 text-3xl font-black italic uppercase">NABH Accredited Since 2003</h3>
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                        {/* Information Columns */}
+                        <div className="space-y-10">
+                            {/* Benefits Segment */}
+                            <div>
+                                <h4 className="inline-block bg-emerald-600 text-white font-black px-6 py-2 rounded-lg text-lg uppercase tracking-wide mb-6 shadow-md italic">
+                                    Benefits of Laser Dentistry
+                                </h4>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    {benefits.map((benefit, idx) => (
+                                        <div key={idx} className="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-100 hover:border-emerald-200 transition-colors">
+                                            <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 shrink-0">
+                                                {benefit.icon ? <benefit.icon size={20} /> : <CheckCircle2 size={20} />}
+                                            </div>
+                                            <span className="font-bold text-[#0c2a63]">{benefit.title}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Treatments Segment */}
+                            <div>
+                                <h4 className="inline-block bg-[#1a3a7a] text-white font-black px-6 py-2 rounded-lg text-lg uppercase tracking-wide mb-6 shadow-md italic">
+                                    Laser Treatments We Offer
+                                </h4>
+                                <ul className="space-y-3">
+                                    {treatments.map((treatment, idx) => (
+                                        <li key={idx} className="flex items-center gap-3 text-lg font-bold text-[#1a3a7a] hover:translate-x-1 transition-transform">
+                                            <CheckCircle2 size={24} className="text-brand-500" />
+                                            <span>{treatment.title}</span>
+                                        </li>
+                                    ))}
                                 </ul>
                             </div>
                         </div>
-                        <div className="absolute top-6 right-6 bg-brand-500 text-white py-1 px-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg">
-                             NABH Accredited Since 2003
-                        </div>
-                    </div>
-                    <div>
-                        <h2 className="text-brand-600 font-bold uppercase tracking-wide text-sm mb-2">Why Laser?</h2>
-                        <h3 className="text-4xl font-bold text-slate-900 mb-8 italic">Benefits of Laser Dentistry</h3>
-                        <div className="space-y-6">
-                            {benefits.map((benefit, idx) => (
-                                <div key={idx} className="flex gap-4">
-                                    <div className="mt-1 w-6 h-6 bg-brand-50 rounded-full flex items-center justify-center text-brand-600 shrink-0">
-                                        <CheckCircle2 size={16} />
-                                    </div>
-                                    <div>
-                                        <h4 className="font-bold text-slate-900 mb-1">{benefit.title}</h4>
-                                        <p className="text-slate-600">{benefit.desc}</p>
-                                    </div>
+
+                        {/* Visuals Column */}
+                        <div className="space-y-8">
+                            <div className="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white group bg-slate-100">
+                            {content['main_laser_image'] ? (
+                                <img 
+                                    src={content['main_laser_image']} 
+                                    alt="Advanced Laser Dental Procedure" 
+                                    className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"
+                                />
+                            ) : (
+                                <div className="aspect-video flex items-center justify-center text-slate-400 font-bold italic">
+                                    Main Image Area
                                 </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        {/* Treatments Offered */}
-        <section className="py-20 bg-slate-50 border-y border-slate-100 italic">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <h2 className="text-brand-600 font-bold uppercase tracking-wide text-sm mb-2 italic">Laser Treatments We Offer</h2>
-                    <h3 className="text-3xl font-bold text-slate-900 italic">Advanced Solutions for Modern Needs</h3>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {treatments.map((treatment, idx) => (
-                        <div key={idx} className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:border-brand-200 hover:-translate-y-1 transition-all duration-300">
-                            <div className="w-14 h-14 bg-brand-50 rounded-xl flex items-center justify-center text-brand-600 mb-6">
-                                <treatment.icon size={28} />
+                            )}
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#1a3a7a]/60 to-transparent"></div>
+                            {/* Secondary Circular Image Overlay Like in Poster */}
+                            <div className="absolute bottom-4 right-4 w-40 h-40 rounded-full border-4 border-white overflow-hidden shadow-xl hidden sm:block bg-slate-200">
+                                {content['detail_laser_image'] ? (
+                                    <img 
+                                        src={content['detail_laser_image']} 
+                                        alt="Laser Detail" 
+                                        className="w-full h-full object-cover"
+                                    />
+                                ) : (
+                                    <div className="w-full h-full flex items-center justify-center text-[0.6rem] text-slate-500 font-bold uppercase text-center p-4">
+                                        Detail Overlay
+                                    </div>
+                                )}
                             </div>
-                            <h4 className="text-xl font-bold text-slate-900 mb-3">{treatment.title}</h4>
-                            <p className="text-slate-600 leading-relaxed">
-                                {treatment.desc}
-                            </p>
                         </div>
-                    ))}
-                </div>
-            </div>
-        </section>
 
-        {/* Why Choose Smile 'n' Shine Section */}
-        <section className="py-20 bg-brand-600 text-white italic">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                    <div>
-                        <h2 className="text-white/80 font-bold uppercase tracking-wide text-sm mb-2 italic">Excellence in Care</h2>
-                        <h3 className="text-4xl font-bold mb-8 italic">Why Choose Us for Laser Care?</h3>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 italic">
-                            {[
-                                "NABH Accredited Clinic",
-                                "Advanced Laser Technology",
-                                "Experienced Team",
-                                "International Sterilization Protocols",
-                                "Patient-Centric Care",
-                                "Gurgaon's Trusted Center since 2003"
-                            ].map((item, idx) => (
-                                <div key={idx} className="flex items-center gap-3 italic">
-                                    <CheckCircle2 size={20} className="text-brand-300 italic" />
-                                    <span className="font-medium italic">{item}</span>
+                            {/* Why Choose Us Segment */}
+                            <div className="bg-[#f0f7ff] rounded-3xl p-8 border border-brand-100 shadow-sm">
+                                <h4 className="flex items-center gap-3 bg-[#1a3a7a] text-white font-black px-6 py-2 rounded-lg text-lg uppercase tracking-wide mb-6 shadow-md italic w-fit">
+                                    Why Choose Us?
+                                </h4>
+                                <div className="space-y-3">
+                                    {[
+                                        "NABH Accredited Clinic",
+                                        "Advanced Laser Technology",
+                                        "Experienced Team",
+                                        "International Sterilization Protocols",
+                                        "Patient-Centric Care"
+                                    ].map((item, idx) => (
+                                        <div key={idx} className="flex items-center gap-3 text-brand-900 font-bold">
+                                            <CheckCircle2 size={20} className="text-[#1a3a7a]" />
+                                            <span>{item}</span>
+                                        </div>
+                                    ))}
                                 </div>
-                            ))}
+                            </div>
                         </div>
                     </div>
-                    <div className="bg-white/10 backdrop-blur-sm p-10 rounded-3xl border border-white/20 italic">
-                         <h4 className="text-2xl font-bold mb-4 italic">Experience the Difference</h4>
-                         <p className="text-brand-100 text-lg mb-8 italic leading-relaxed">
-                            Traditional dentistry often involves drills and scalpels which can be intimidating. Our laser treatments offer a quiet, vibration-free, and largely pain-free alternative that patients love.
-                         </p>
-                         <Link to="/contact-us" className="inline-flex items-center text-white font-bold hover:underline italic">
-                            Get a free consultation today <ArrowRight size={20} className="ml-2" />
-                         </Link>
+                </div>
+
+                {/* Footer CTA in Poster */}
+                <div className="bg-[#1a3a7a] p-8 text-center flex flex-col sm:flex-row items-center justify-between gap-6 mt-auto">
+                    <div className="text-white text-left">
+                        <h4 className="text-2xl font-black italic">Book Your Painless Experience</h4>
+                        <p className="text-brand-200">Consult with Gurgaon's Laser Specialists since 2003</p>
+                    </div>
+                    <div className="flex gap-4">
+                        <Link to="/contact-us" className="bg-white text-[#1a3a7a] px-8 py-4 rounded-xl font-black hover:bg-brand-50 transition-colors flex items-center gap-2 shadow-xl">
+                            <Phone size={20} /> Book Appointment
+                        </Link>
                     </div>
                 </div>
             </div>
-        </section>
-
-        {/* CTA */}
-        <section id="contact" className="py-20 bg-white">
-             <div className="max-w-5xl mx-auto px-4 text-center">
-                <h2 className="text-3xl font-bold text-slate-900 mb-4 italic">Ready for a Painless Dental Experience?</h2>
-                <p className="text-slate-600 mb-8 text-lg max-w-2xl mx-auto italic">
-                    Consult with our laser dentistry specialists today and see if our advanced treatments are right for you.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Link to="/contact-us" className="inline-flex items-center justify-center px-8 py-4 bg-brand-600 text-white rounded-xl font-bold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-500/20 italic">
-                        <Phone size={20} className="mr-2" /> Book Appointment
-                    </Link>
-                    <Link to="/services" className="inline-flex items-center justify-center px-8 py-4 bg-white text-slate-700 rounded-xl font-bold hover:bg-slate-50 transition-colors border border-slate-200 italic">
-                        View All Services
-                    </Link>
-                </div>
-             </div>
-        </section>
-
+        </div>
       </main>
       <Footer />
     </div>
   );
 };
+
