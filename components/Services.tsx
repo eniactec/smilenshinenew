@@ -52,8 +52,8 @@ export const Services: React.FC = () => {
   
   const getServiceLink = (title: string) => {
     switch(title) {
-        case 'Laser Dental & Teeth Whitening': return '/laser-dentistry';
         case 'Dental Laser & Teeth Whitening': return '/laser-dentistry';
+        case 'Dental Laser': return '/laser-dentistry';
         case 'Laser Dentistry': return '/laser-dentistry';
         case 'Dental Implants': return '/dental-implants';
         case 'Child Dentistry': return '/child-dentistry';

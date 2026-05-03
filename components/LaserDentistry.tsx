@@ -85,7 +85,7 @@ export const LaserDentistry: React.FC = () => {
                             {/* Benefits Segment */}
                             <div>
                                 <h4 className="inline-block bg-emerald-600 text-white font-black px-6 py-2 rounded-lg text-lg uppercase tracking-wide mb-6 shadow-md italic">
-                                    Benefits of Laser Dentistry
+                                    Benefits of Dental Laser
                                 </h4>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     {benefits.map((benefit, idx) => (
@@ -102,7 +102,7 @@ export const LaserDentistry: React.FC = () => {
                             {/* Treatments Segment */}
                             <div>
                                 <h4 className="inline-block bg-[#1a3a7a] text-white font-black px-6 py-2 rounded-lg text-lg uppercase tracking-wide mb-6 shadow-md italic">
-                                    Laser Treatments We Offer
+                                    Dental Laser Treatments
                                 </h4>
                                 <ul className="space-y-3">
                                     {treatments.map((treatment, idx) => (
@@ -121,7 +121,7 @@ export const LaserDentistry: React.FC = () => {
                             {content['main_laser_image'] ? (
                                 <img 
                                     src={content['main_laser_image']} 
-                                    alt="Advanced Laser Dental Procedure" 
+                                    alt="Advanced Dental Laser Procedure" 
                                     className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"
                                 />
                             ) : (
@@ -154,7 +154,7 @@ export const LaserDentistry: React.FC = () => {
                                 <div className="space-y-3">
                                     {[
                                         "NABH Accredited Clinic",
-                                        "Advanced Laser Technology",
+                                        "Advanced Dental Laser Technology",
                                         "Experienced Team",
                                         "International Sterilization Protocols",
                                         "Patient-Centric Care"
@@ -174,7 +174,7 @@ export const LaserDentistry: React.FC = () => {
                 <div className="bg-[#1a3a7a] p-8 text-center flex flex-col sm:flex-row items-center justify-between gap-6 mt-auto">
                     <div className="text-white text-left">
                         <h4 className="text-2xl font-black italic">Book Your Painless Experience</h4>
-                        <p className="text-brand-200">Consult with Gurgaon's Laser Specialists since 2003</p>
+                        <p className="text-brand-200">Consult with Gurgaon's Dental Laser Specialists since 2003</p>
                     </div>
                     <div className="flex gap-4">
                         <Link to="/contact-us" className="bg-white text-[#1a3a7a] px-8 py-4 rounded-xl font-black hover:bg-brand-50 transition-colors flex items-center gap-2 shadow-xl">
