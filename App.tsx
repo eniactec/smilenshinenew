@@ -17,6 +17,7 @@ import { Dentures } from './components/Dentures';
 import { GumSurgeries } from './components/GumSurgeries';
 import { LaminatesVeneers } from './components/LaminatesVeneers';
 import { PreventiveCare } from './components/PreventiveCare';
+import { LaserDentistry } from './components/LaserDentistry';
 import { AboutUs } from './components/AboutUs';
 import { DentalTourism } from './components/DentalTourism';
 import { ContactUs } from './components/ContactUs';
@@ -70,6 +71,7 @@ const App: React.FC = () => {
         
         {/* Service Detail Routes */}
         <Route path="/services" element={<AllServices />} />
+        <Route path="/laser-dentistry" element={<LaserDentistry />} />
         <Route path="/dental-implants" element={<DentalImplants />} />
         <Route path="/child-dentistry" element={<ChildDentistry />} />
         <Route path="/teeth-scaling" element={<TeethScaling />} />

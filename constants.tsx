@@ -13,9 +13,14 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const SERVICES: ServiceItem[] = [
   {
+    title: 'Laser Dentistry',
+    description: 'Advanced, painless, and precise dental care for gum treatment, whitening, and more.',
+    icon: Zap
+  },
+  {
     title: 'Dental Implants',
     description: 'Permanent solutions for missing teeth using the most modern implant surgeries.',
-    icon: Zap
+    icon: Activity
   },
   {
     title: 'Child Dentistry',

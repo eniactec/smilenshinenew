@@ -13,6 +13,7 @@ export const AllServices: React.FC = () => {
 
   const getServiceLink = (title: string) => {
     switch(title) {
+        case 'Laser Dentistry': return '/laser-dentistry';
         case 'Dental Implants': return '/dental-implants';
         case 'Child Dentistry': return '/child-dentistry';
         case 'Teeth Scaling': return '/teeth-scaling';
