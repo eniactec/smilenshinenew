@@ -40,8 +40,7 @@ export const LaserDentistry: React.FC = () => {
                     Cutting-Edge Precision
                  </span>
                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 tracking-tight leading-tight uppercase">
-                     Laser Dentistry: <br/>
-                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-white italic">Advanced • Painless • Precise</span>
+                     Laser Dental <br/> & Teeth Whitening
                  </h1>
                  <p className="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
                     At Smile 'n' Shine Dental Care Centre, we provide the future of dental care with NABH accredited laser technology since 2003.
@@ -60,16 +59,24 @@ export const LaserDentistry: React.FC = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                     <div className="relative">
                         <div className="absolute -inset-4 bg-brand-100 rounded-2xl transform -rotate-2"></div>
-                        <img 
-                            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=1000" 
-                            alt="Advanced Laser Dentistry Equipment" 
-                            className="relative rounded-2xl shadow-2xl w-full h-auto object-cover border-4 border-white"
-                        />
-                        <div className="absolute bottom-6 right-6 bg-white p-4 rounded-xl shadow-lg border border-slate-100 flex items-center gap-3 animate-bounce">
-                             <div className="w-10 h-10 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600">
-                                <ShieldCheck size={24} />
-                             </div>
-                             <span className="font-bold text-slate-800">NABH Accredited</span>
+                        <div className="relative rounded-2xl shadow-2xl overflow-hidden border-4 border-white bg-white">
+                            <img 
+                                src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=1000" 
+                                alt="Modern Laser Dental Treatment" 
+                                className="w-full h-auto object-cover"
+                            />
+                            <div className="p-8 bg-gradient-to-br from-brand-600 to-brand-800 text-white">
+                                <h4 className="text-2xl font-bold mb-4">Advanced Laser Care</h4>
+                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                    <li className="flex items-center gap-2"><CheckCircle2 size={16} /> Minimal / No Pain</li>
+                                    <li className="flex items-center gap-2"><CheckCircle2 size={16} /> High Precision</li>
+                                    <li className="flex items-center gap-2"><CheckCircle2 size={16} /> No Bleeding, No Stitches</li>
+                                    <li className="flex items-center gap-2"><CheckCircle2 size={16} /> Faster Healing</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div className="absolute top-6 right-6 bg-brand-500 text-white py-1 px-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg">
+                             NABH Accredited Since 2003
                         </div>
                     </div>
                     <div>
